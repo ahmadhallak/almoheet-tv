@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Screen scaffolding (Portrait Phones) ===== -->
+    <dimen name="screen_pad_h">16dp</dimen>
+    <dimen name="screen_pad_v">16dp</dimen>
+
+    <!-- ===== Media card ===== -->
+    <dimen name="media_card_height">220dp</dimen>
+    <dimen name="media_card_poster_height">120dp</dimen>
+    <dimen name="media_card_margin">6dp</dimen>
+    <dimen name="media_card_padding">10dp</dimen>
+
+    <!-- ===== Episode card ===== -->
+    <dimen name="episode_card_height">170dp</dimen>
+    <dimen name="episode_card_thumb_height">95dp</dimen>
+    <dimen name="episode_card_margin">6dp</dimen>
+    <dimen name="episode_card_padding">8dp</dimen>
+
+    <dimen name="home_header_height">58dp</dimen>
+    <dimen name="home_header_logo">42dp</dimen>
+    <dimen name="home_card_padding">12dp</dimen>
+    <dimen name="home_card_title">19sp</dimen>
+    <dimen name="home_hero_padding">18dp</dimen>
+    <dimen name="home_hero_title">28sp</dimen>
+    <dimen name="home_stage_gap">8dp</dimen>
+    <dimen name="home_card_gap">6dp</dimen>
+    <dimen name="home_pill_gap">4dp</dimen>
+    <dimen name="welcome_header_height">54dp</dimen>
+    <dimen name="welcome_logo_size">46dp</dimen>
+    <dimen name="welcome_card_padding">20dp</dimen>
+    <dimen name="welcome_card_gap">6dp</dimen>
+</resources>

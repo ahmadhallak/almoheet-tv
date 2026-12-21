@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Almoheet.Card"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/episode_card_height"
+    android:layout_margin="@dimen/episode_card_margin"
+    android:orientation="vertical"
+    android:padding="@dimen/episode_card_padding">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/episode_card_thumb_height">
+
+        <ImageView
+            android:id="@+id/ivEpisodeThumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_poster_frame"
+            android:contentDescription="Episode Thumbnail"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_player_gradient_bottom" />
+
+        <ProgressBar
+            android:id="@+id/pbEpisodeProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3.5dp"
+            android:layout_gravity="bottom"
+            android:max="1000"
+            android:progress="0"
+            android:progressBackgroundTint="#33FFFFFF"
+            android:progressTint="@color/accent_gold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvEpisodeIndexBadge"
+            style="@style/Widget.Almoheet.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="@dimen/space_xs"
+            android:paddingHorizontal="8dp"
+            android:text="الحلقة 1"
+            android:textColor="@color/accent_cyan" />
+
+        <TextView
+            android:id="@+id/tvEpisodeDuration"
+            style="@style/Widget.Almoheet.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/space_xs"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="2dp"
+            android:text="40:00"
+            android:textColor="@color/accent_gold" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvEpisodeTitle"
+        style="@style/TextAppearance.Almoheet.EpisodeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:text="عنوان الحلقة" />
+
+</LinearLayout>

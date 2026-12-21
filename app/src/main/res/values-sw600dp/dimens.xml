@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Screen scaffolding (Tablets & Foldables) ===== -->
+    <dimen name="screen_pad_h">28dp</dimen>
+    <dimen name="screen_pad_v">20dp</dimen>
+
+    <!-- ===== Media card ===== -->
+    <dimen name="media_card_height">250dp</dimen>
+    <dimen name="media_card_poster_height">140dp</dimen>
+    <dimen name="media_card_margin">8dp</dimen>
+    <dimen name="media_card_padding">12dp</dimen>
+
+    <!-- ===== Episode card ===== -->
+    <dimen name="episode_card_height">190dp</dimen>
+    <dimen name="episode_card_thumb_height">110dp</dimen>
+    <dimen name="episode_card_margin">8dp</dimen>
+    <dimen name="episode_card_padding">10dp</dimen>
+
+    <dimen name="home_header_height">62dp</dimen>
+    <dimen name="home_header_logo">46dp</dimen>
+    <dimen name="home_card_padding">16dp</dimen>
+    <dimen name="home_card_title">22sp</dimen>
+    <dimen name="home_hero_padding">24dp</dimen>
+    <dimen name="home_hero_title">34sp</dimen>
+    <dimen name="home_stage_gap">12dp</dimen>
+    <dimen name="home_card_gap">8dp</dimen>
+    <dimen name="home_pill_gap">6dp</dimen>
+    <dimen name="welcome_header_height">60dp</dimen>
+    <dimen name="welcome_logo_size">54dp</dimen>
+    <dimen name="welcome_card_padding">24dp</dimen>
+    <dimen name="welcome_card_gap">8dp</dimen>
+</resources>

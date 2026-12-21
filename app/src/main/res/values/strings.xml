@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">المحيط TV</string>
+    <string name="app_subtitle">سينما المنزل — بث مباشر ومكتبة أنيقة</string>
+    <string name="welcome_title">مرحباً بك في المحيط</string>
+    <string name="enter_sub_code">أدخل رمز الاشتراك للتفعيل</string>
+    <string name="sub_code_hint">مثال: MOHEET-2026 أو VIP-999</string>
+    <string name="btn_activate">تفعيل الاشتراك</string>
+    <string name="btn_free_trial">تجربة مجانية لمدة 3 أيام</string>
+    <string name="dev_info_title">معلومات المطور وطلب الاشتراك</string>
+    <string name="Syncing_gist">جاري مزامنة القنوات والبيانات من GitHub Gist...</string>
+    <string name="sec_live">البث المباشر</string>
+    <string name="sec_series">المسلسلات</string>
+    <string name="sec_movies">الأفلام</string>
+    <string name="sec_sports">الرياضة</string>
+    <string name="sec_kids">الأطفال</string>
+    <string name="settings">الإعدادات</string>
+    <string name="loading_text">جاري التحميل...</string>
+</resources>

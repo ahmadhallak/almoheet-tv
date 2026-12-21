@@ -1,0 +1,1690 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "name": "جميع القنوات",
+      "icon": "🌐"
+    },
+    {
+      "id": "favorites",
+      "name": "المفضلة ★",
+      "icon": "⭐"
+    },
+    {
+      "id": "sports",
+      "name": "القنوات الرياضية",
+      "icon": "⚽"
+    },
+    {
+      "id": "syria",
+      "name": "القنوات السورية والشامية",
+      "icon": "🇸🇾"
+    },
+    {
+      "id": "news",
+      "name": "القنوات الإخبارية",
+      "icon": "📰"
+    },
+    {
+      "id": "arabic",
+      "name": "القنوات العربية والخليجية",
+      "icon": "📡"
+    },
+    {
+      "id": "movies",
+      "name": "قنوات الأفلام والدراما",
+      "icon": "🎬"
+    },
+    {
+      "id": "kids",
+      "name": "قنوات الأطفال",
+      "icon": "🧸"
+    },
+    {
+      "id": "islamic",
+      "name": "القنوات الإسلامية",
+      "icon": "🕌"
+    },
+    {
+      "id": "doc",
+      "name": "القنوات الوثائقية",
+      "icon": "🌍"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_101",
+      "number": 101,
+      "name": "beIN SPORTS الإخبارية HD",
+      "categoryId": "sports",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
+      "streamUrl": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "البث الرياضي المباشر"
+    },
+    {
+      "id": "ch_102",
+      "number": 102,
+      "name": "الكأس الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://livealkass.alkassdigital.net/alkass1-abr/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكأس 1"
+    },
+    {
+      "id": "ch_103",
+      "number": 103,
+      "name": "الكأس الرياضية 2 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://livealkass.alkassdigital.net/alkass2-abr/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكأس 2"
+    },
+    {
+      "id": "ch_104",
+      "number": 104,
+      "name": "الكأس الرياضية 4 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://livealkass.alkassdigital.net/alkass4-abr/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكأس 4"
+    },
+    {
+      "id": "ch_105",
+      "number": 105,
+      "name": "أبوظبي الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - أبوظبي الرياضية 1"
+    },
+    {
+      "id": "ch_106",
+      "number": 106,
+      "name": "أبوظبي الرياضية 2 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - أبوظبي الرياضية 2"
+    },
+    {
+      "id": "ch_107",
+      "number": 107,
+      "name": "دبي الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dmitnthvll.cdn.mangomolo.com/dubaisports/smil:dubaisports.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - دبي الرياضية"
+    },
+    {
+      "id": "ch_108",
+      "number": 108,
+      "name": "الشارقة الرياضية HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الشارقة الرياضية"
+    },
+    {
+      "id": "ch_109",
+      "number": 109,
+      "name": "الكويت الرياضية HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://kwmedia.hibridcdn.net/kwmedia/kwtvsports/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكويت الرياضية"
+    },
+    {
+      "id": "ch_110",
+      "number": 110,
+      "name": "عمان الرياضية HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - عمان الرياضية"
+    },
+    {
+      "id": "ch_111",
+      "number": 111,
+      "name": "البحرين الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - البحرين الرياضية"
+    },
+    {
+      "id": "ch_112",
+      "number": 112,
+      "name": "الرياضية المغربية Arryadia HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arryadia/hls_snrt/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الرياضية المغربية"
+    },
+    {
+      "id": "ch_120",
+      "number": 120,
+      "name": "تلفزيون سوريا Syria TV HD",
+      "categoryId": "syria",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/syriatvpublish/syriatv_source/chunks_dvr.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - تلفزيون سوريا"
+    },
+    {
+      "id": "ch_121",
+      "number": 121,
+      "name": "رؤيا الفضائية Roya TV HD",
+      "categoryId": "syria",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://royatv-live.daioncdn.net/royatv/royatv.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - قناة رؤيا"
+    },
+    {
+      "id": "ch_122",
+      "number": 122,
+      "name": "المملكة الأردنية AlMamlaka HD",
+      "categoryId": "syria",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://almamlaka-live.daioncdn.net/almamlaka/almamlaka.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - قناة المملكة"
+    },
+    {
+      "id": "ch_130",
+      "number": 130,
+      "name": "الجزيرة الإخبارية HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/512px-Aljazeera_eng.svg.png",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "التغطية الإخبارية المباشرة"
+    },
+    {
+      "id": "ch_131",
+      "number": 131,
+      "name": "الجزيرة مباشر HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/512px-Aljazeera_eng.svg.png",
+      "streamUrl": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "تغطية حية للأحداث"
+    },
+    {
+      "id": "ch_132",
+      "number": 132,
+      "name": "العربية الإخبارية HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Al-Arabiya_new_logo.svg/512px-Al-Arabiya_new_logo.svg.png",
+      "streamUrl": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "نشرة الأخبار المباشرة"
+    },
+    {
+      "id": "ch_133",
+      "number": 133,
+      "name": "الحدث الإخبارية AlHadath HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Al-Arabiya_new_logo.svg/512px-Al-Arabiya_new_logo.svg.png",
+      "streamUrl": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "تغطية الحدث المستمرة"
+    },
+    {
+      "id": "ch_134",
+      "number": 134,
+      "name": "سكاي نيوز عربية HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Sky_News_Arabia_Logo.svg/512px-Sky_News_Arabia_Logo.svg.png",
+      "streamUrl": "https://stream.skynewsarabia.com/hls/sna.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "غرفة الأخبار المباشرة"
+    },
+    {
+      "id": "ch_135",
+      "number": 135,
+      "name": "الشرق للأخبار Asharq HD",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "أخبار الشرق والاقتصاد"
+    },
+    {
+      "id": "ch_136",
+      "number": 136,
+      "name": "العربي أخبار AlAraby TV HD",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://alarabyta.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "التلفزيون العربي - بث مباشر"
+    },
+    {
+      "id": "ch_137",
+      "number": 137,
+      "name": "فرانس 24 عربي France 24 HD",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "نشرة أخبار فرانس 24"
+    },
+    {
+      "id": "ch_138",
+      "number": 138,
+      "name": "DW عربية الألمانية HD",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - DW عربية"
+    },
+    {
+      "id": "ch_139",
+      "number": 139,
+      "name": "TRT عربي التركية HD",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - TRT عربي"
+    },
+    {
+      "id": "ch_140",
+      "number": 140,
+      "name": "تلفزيون دبي Dubai TV HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dmidspta.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - تلفزيون دبي"
+    },
+    {
+      "id": "ch_141",
+      "number": 141,
+      "name": "سما دبي Sama Dubai HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dmitwlvvll.cdn.mangomolo.com/samadubaiht/smil:samadubai.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - سما دبي"
+    },
+    {
+      "id": "ch_142",
+      "number": 142,
+      "name": "تلفزيون أبوظبي Abu Dhabi TV HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - قناة أبوظبي"
+    },
+    {
+      "id": "ch_143",
+      "number": 143,
+      "name": "قناة الإمارات Al Emarat HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn3.cdn.mangomolo.com/emarat/smil:emarat.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - قناة الإمارات"
+    },
+    {
+      "id": "ch_144",
+      "number": 144,
+      "name": "تلفزيون الشارقة Sharjah TV HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://svs.itworkscdn.net/smc1live/smc1.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - تلفزيون الشارقة"
+    },
+    {
+      "id": "ch_145",
+      "number": 145,
+      "name": "تلفزيون قطر Qatar TV HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://qatartv.akamaized.net/hls/live/2026573/qtv1/master.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - تلفزيون قطر"
+    },
+    {
+      "id": "ch_146",
+      "number": 146,
+      "name": "تلفزيون الكويت الرسمي KTV 1 HD",
+      "categoryId": "arabic",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://kwmedia.hibridcdn.net/kwmedia/kwtv1/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - تلفزيون الكويت"
+    },
+    {
+      "id": "ch_150",
+      "number": 150,
+      "name": "دبي ون للأفلام Dubai One HD",
+      "categoryId": "movies",
+      "logoUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dmitnthvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "أفلام عالمية مترجمة"
+    },
+    {
+      "id": "ch_151",
+      "number": 151,
+      "name": "العربي 2 ترفيه ودراما HD",
+      "categoryId": "movies",
+      "logoUrl": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://alaraby2ta.cdn.octivid.com/alaraby2/smil:alaraby2.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "دراما وترفيه وثقافة"
+    },
+    {
+      "id": "ch_160",
+      "number": 160,
+      "name": "قناة ماجد للأطفال Majid Kids HD",
+      "categoryId": "kids",
+      "logoUrl": "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn1.cdn.mangomolo.com/majid/smil:majid.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "برامج ومسلسلات الأطفال"
+    },
+    {
+      "id": "ch_170",
+      "number": 170,
+      "name": "القرآن الكريم - مكة المكرمة مباشر",
+      "categoryId": "islamic",
+      "logoUrl": "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/quran/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر من المسجد الحرام"
+    },
+    {
+      "id": "ch_171",
+      "number": 171,
+      "name": "السنة النبوية - المدينة المنورة مباشر",
+      "categoryId": "islamic",
+      "logoUrl": "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/sunnah/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر من المسجد النبوي الشريف"
+    },
+    {
+      "id": "ch_172",
+      "number": 172,
+      "name": "قناة اقرأ الفضائية Iqraa TV",
+      "categoryId": "islamic",
+      "logoUrl": "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://iqraacdn.hibridcdn.net/iqraa/iqraaar/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - قناة اقرأ"
+    },
+    {
+      "id": "ch_173",
+      "number": 173,
+      "name": "الجزيرة الوثائقية Al Jazeera Doc HD",
+      "categoryId": "doc",
+      "logoUrl": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "أفلام وثائقية متواصلة"
+    },
+    {
+      "id": "ch_174",
+      "number": 174,
+      "name": "ناشيونال جيوغرافيك أبوظبي NatGeo HD",
+      "categoryId": "doc",
+      "logoUrl": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "عالم الطبيعة والعلوم"
+    },
+    {
+      "id": "ch_176",
+      "number": 176,
+      "name": "الخربة",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/watch?v=a5fNBzUlJ-g&list=PLOpvfjrLz9udRwCsMIiDXsaQxyWJNI5kx",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_177",
+      "number": 177,
+      "name": "ضيعة ضايعة",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLLCK2gut59nh9NgTtxbcoj09CdtYbfsx6",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_178",
+      "number": 178,
+      "name": "مرايا 91 (شوفو الناس)",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLA6bouzcoYvqU60nu9ZBXEl0XM_4mABLt",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_179",
+      "number": 179,
+      "name": "مرايا 95",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL6cg2y2tTltZ1N2QI2QEDCL9QTal8D1Mi",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_180",
+      "number": 180,
+      "name": "مرايا 96",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFR7sXwzjRXfwiNdcT6MKh_wCVbTNczU5",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_181",
+      "number": 181,
+      "name": "مرايا 97",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLdLJSN32o2ZEiSJx-9BXJAPe0lMh8i7YZ",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_182",
+      "number": 182,
+      "name": "مرايا 98",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLoDkTvvvS3gBEoCv_U9ZREJbxQxdEdfwd",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_183",
+      "number": 183,
+      "name": "مرايا 99",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLA6bouzcoYvoDVNtgUE4l4tAAd57jsx1s",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_184",
+      "number": 184,
+      "name": "مرايا 2000",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLA6bouzcoYvpxySjhs9BPlXKKfag69Lcm",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_185",
+      "number": 185,
+      "name": "حكايا مرايا 2001",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLnhGmWd9B5UAKsH1eGcCuctsewSYEPksV",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_186",
+      "number": 186,
+      "name": "حديث مرايا 2002",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLnhGmWd9B5UBR_Up40wZd50_ugobaTxut",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_187",
+      "number": 187,
+      "name": "مرايا 2003",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLbmcKS_1l1fP8d-AHRgWgNVhMEmljnfQj",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_188",
+      "number": 188,
+      "name": "مرايا 2004",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLbmcKS_1l1fO03xGCSW9wv9ICc63HtYFl",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_189",
+      "number": 189,
+      "name": "مرايا 2006",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLjkSGqbYaswSUjxLoFMEsWljTy6pkdFnS",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_190",
+      "number": 190,
+      "name": "الفصول الأربعة",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLk-eaWp6xpi6JSQIg2OmbGwRAEF0UYlXE",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_191",
+      "number": 191,
+      "name": "يوميات جميل وهناء",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLl1mcYAIQ4gmkS7j8e-mZkvX9wru_-tum",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_192",
+      "number": 192,
+      "name": "عيلة 5 نجوم",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL4D4ZmZ9pl4hoNguGBrQwEi4k9Alby_iZ",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_193",
+      "number": 193,
+      "name": "عيلة 6 نجوم",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL4D4ZmZ9pl4g64oGKnqLMkyboF8CbkU2t",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_194",
+      "number": 194,
+      "name": "عيلة 7 نجوم",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLySfS8phnJaYW3Tlz4RqpG8sJ7F34zJpE",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_195",
+      "number": 195,
+      "name": "يوميات مدير عام",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLtNk7av9R5XICbjHLsY0HPzfTlJeVRNcI",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_196",
+      "number": 196,
+      "name": "بقعة ضوء الجزء 1",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9uf3pwuzR67707n7jdlECmXf",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_197",
+      "number": 197,
+      "name": "بقعة ضوء الجزء 2",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ucWDxjdRIDYxo4aAVJlIKZI",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_198",
+      "number": 198,
+      "name": "بقعة ضوء الجزء 3",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ufJETp-4yiLVdSoKcySwfpg",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_199",
+      "number": 199,
+      "name": "بقعة ضوء الجزء 4",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ueWFXCo_wsH99SXm4Lyy9sf",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_200",
+      "number": 200,
+      "name": "بقعة ضوء الجزء 5",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9uflEsfwDceuUxLazsiq7Zmb",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_201",
+      "number": 201,
+      "name": "بقعة ضوء الجزء 6",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ue9bis2PN1RX3I4NdxPA7q1",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_202",
+      "number": 202,
+      "name": "بقعة ضوء الجزء 7",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9udjZ6VZX9KNHNhrSVbsxyrz",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_203",
+      "number": 203,
+      "name": "بقعة ضوء الجزء 8",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ud0gZojOonkfNfbcZMcxuSs",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_204",
+      "number": 204,
+      "name": "باب الحارة الجزء 1",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLoXfU9tAFax3KoU6uOz5s7dR9ktKJs0Cn",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_205",
+      "number": 205,
+      "name": "باب الحارة الجزء 2",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLoXfU9tAFax312u4KQ0SquiIrwInr4QBf",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_206",
+      "number": 206,
+      "name": "باب الحارة الجزء 3",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFejlFpd_tEQF2tqEFRH0k2sDjkrMFrZo",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_207",
+      "number": 207,
+      "name": "باب الحارة الجزء 4",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFejlFpd_tESnr2C0PQGq0Vz-10Tog1Nj",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_208",
+      "number": 208,
+      "name": "باب الحارة الجزء 5",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFejlFpd_tETgg4EnZ2O5sX2dB7NDxoze",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_209",
+      "number": 209,
+      "name": "الخوالي",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ueE-E5tWbz11tz3rI-Q5aX2",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_210",
+      "number": 210,
+      "name": "ليالي الصالحية",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL-DAUrBJxlfvRMGk0Vw0x8YQYohH7L9mj",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_211",
+      "number": 211,
+      "name": "بطل من هذا الزمان",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLySfS8phnJaZxo3afeM2ACGacl67dZITv",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_212",
+      "number": 212,
+      "name": "أحلام أبو الهنا",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLnCGW8ADU1c-E9gS0d_eapwY7V-sArZnP",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_213",
+      "number": 213,
+      "name": "ضبو الشناتي",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ud7FcTmcuragYpjXkvineu9",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_214",
+      "number": 214,
+      "name": "زمن البرغوث",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL6RIU7u9cvEfD4FGu_eF8R29MP4kaHweU",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_215",
+      "number": 215,
+      "name": "كسر الخواطر",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLYJT_L9iWZzzDaEWJmb8cv7JWFldGJiQx",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_216",
+      "number": 216,
+      "name": "دنيا",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL2rEHhx5mpCZulybaoEuHVRrT9KeVUv4L",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_217",
+      "number": 217,
+      "name": "عصر الجنون",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLySfS8phnJaby6vNaXScHHqAGufAOV706",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_218",
+      "number": 218,
+      "name": "أبناء القهر",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLrttnbwJGecokc7WEpsq8sTtPv6T0W2kb",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_219",
+      "number": 219,
+      "name": "الزير سالم",
+      "categoryId": "movies",
+      "logoUrl": "",
+      "streamUrl": "https://youtube.com/playlist?list=PLOpvfjrLz9uc5Vcdv4nhRf8usKCZSZJC4",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    }
+  ],
+  "mediaItems": [
+    {
+      "id": "ser_1",
+      "title": "الخربة",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات الخربة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/watch?v=a5fNBzUlJ-g&list=PLOpvfjrLz9udRwCsMIiDXsaQxyWJNI5kx"
+    },
+    {
+      "id": "ser_2",
+      "title": "ضيعة ضايعة",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات ضيعة ضايعة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLLCK2gut59nh9NgTtxbcoj09CdtYbfsx6"
+    },
+    {
+      "id": "ser_3",
+      "title": "مرايا 91 (شوفو الناس)",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 91 (شوفو الناس) على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLA6bouzcoYvqU60nu9ZBXEl0XM_4mABLt"
+    },
+    {
+      "id": "ser_4",
+      "title": "مرايا 95",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 95 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL6cg2y2tTltZ1N2QI2QEDCL9QTal8D1Mi"
+    },
+    {
+      "id": "ser_5",
+      "title": "مرايا 96",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 96 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFR7sXwzjRXfwiNdcT6MKh_wCVbTNczU5"
+    },
+    {
+      "id": "ser_6",
+      "title": "مرايا 97",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 97 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLdLJSN32o2ZEiSJx-9BXJAPe0lMh8i7YZ"
+    },
+    {
+      "id": "ser_7",
+      "title": "مرايا 98",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 98 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLoDkTvvvS3gBEoCv_U9ZREJbxQxdEdfwd"
+    },
+    {
+      "id": "ser_8",
+      "title": "مرايا 99",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 99 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLA6bouzcoYvoDVNtgUE4l4tAAd57jsx1s"
+    },
+    {
+      "id": "ser_9",
+      "title": "مرايا 2000",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 2000 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLA6bouzcoYvpxySjhs9BPlXKKfag69Lcm"
+    },
+    {
+      "id": "ser_10",
+      "title": "حكايا مرايا 2001",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات حكايا مرايا 2001 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLnhGmWd9B5UAKsH1eGcCuctsewSYEPksV"
+    },
+    {
+      "id": "ser_11",
+      "title": "حديث مرايا 2002",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات حديث مرايا 2002 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLnhGmWd9B5UBR_Up40wZd50_ugobaTxut"
+    },
+    {
+      "id": "ser_12",
+      "title": "مرايا 2003",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 2003 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLbmcKS_1l1fP8d-AHRgWgNVhMEmljnfQj"
+    },
+    {
+      "id": "ser_13",
+      "title": "مرايا 2004",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 2004 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLbmcKS_1l1fO03xGCSW9wv9ICc63HtYFl"
+    },
+    {
+      "id": "ser_14",
+      "title": "مرايا 2006",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 2006 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLjkSGqbYaswSUjxLoFMEsWljTy6pkdFnS"
+    },
+    {
+      "id": "ser_15",
+      "title": "الفصول الأربعة",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات الفصول الأربعة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLk-eaWp6xpi6JSQIg2OmbGwRAEF0UYlXE"
+    },
+    {
+      "id": "ser_16",
+      "title": "يوميات جميل وهناء",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات يوميات جميل وهناء على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLl1mcYAIQ4gmkS7j8e-mZkvX9wru_-tum"
+    },
+    {
+      "id": "ser_17",
+      "title": "عيلة 5 نجوم",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات عيلة 5 نجوم على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL4D4ZmZ9pl4hoNguGBrQwEi4k9Alby_iZ"
+    },
+    {
+      "id": "ser_18",
+      "title": "عيلة 6 نجوم",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات عيلة 6 نجوم على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL4D4ZmZ9pl4g64oGKnqLMkyboF8CbkU2t"
+    },
+    {
+      "id": "ser_19",
+      "title": "عيلة 7 نجوم",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات عيلة 7 نجوم على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLySfS8phnJaYW3Tlz4RqpG8sJ7F34zJpE"
+    },
+    {
+      "id": "ser_20",
+      "title": "يوميات مدير عام",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات يوميات مدير عام على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLtNk7av9R5XICbjHLsY0HPzfTlJeVRNcI"
+    },
+    {
+      "id": "ser_21",
+      "title": "بقعة ضوء الجزء 1",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 1 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9uf3pwuzR67707n7jdlECmXf"
+    },
+    {
+      "id": "ser_22",
+      "title": "بقعة ضوء الجزء 2",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 2 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ucWDxjdRIDYxo4aAVJlIKZI"
+    },
+    {
+      "id": "ser_23",
+      "title": "بقعة ضوء الجزء 3",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 3 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ufJETp-4yiLVdSoKcySwfpg"
+    },
+    {
+      "id": "ser_24",
+      "title": "بقعة ضوء الجزء 4",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 4 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ueWFXCo_wsH99SXm4Lyy9sf"
+    },
+    {
+      "id": "ser_25",
+      "title": "بقعة ضوء الجزء 5",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 5 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9uflEsfwDceuUxLazsiq7Zmb"
+    },
+    {
+      "id": "ser_26",
+      "title": "بقعة ضوء الجزء 6",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 6 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ue9bis2PN1RX3I4NdxPA7q1"
+    },
+    {
+      "id": "ser_27",
+      "title": "بقعة ضوء الجزء 7",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 7 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9udjZ6VZX9KNHNhrSVbsxyrz"
+    },
+    {
+      "id": "ser_28",
+      "title": "بقعة ضوء الجزء 8",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بقعة ضوء الجزء 8 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ud0gZojOonkfNfbcZMcxuSs"
+    },
+    {
+      "id": "ser_29",
+      "title": "باب الحارة الجزء 1",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات باب الحارة الجزء 1 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLoXfU9tAFax3KoU6uOz5s7dR9ktKJs0Cn"
+    },
+    {
+      "id": "ser_30",
+      "title": "باب الحارة الجزء 2",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات باب الحارة الجزء 2 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLoXfU9tAFax312u4KQ0SquiIrwInr4QBf"
+    },
+    {
+      "id": "ser_31",
+      "title": "باب الحارة الجزء 3",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات باب الحارة الجزء 3 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFejlFpd_tEQF2tqEFRH0k2sDjkrMFrZo"
+    },
+    {
+      "id": "ser_32",
+      "title": "باب الحارة الجزء 4",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات باب الحارة الجزء 4 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFejlFpd_tESnr2C0PQGq0Vz-10Tog1Nj"
+    },
+    {
+      "id": "ser_33",
+      "title": "باب الحارة الجزء 5",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات باب الحارة الجزء 5 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLFejlFpd_tETgg4EnZ2O5sX2dB7NDxoze"
+    },
+    {
+      "id": "ser_34",
+      "title": "الخوالي",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات الخوالي على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ueE-E5tWbz11tz3rI-Q5aX2"
+    },
+    {
+      "id": "ser_35",
+      "title": "ليالي الصالحية",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات ليالي الصالحية على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL-DAUrBJxlfvRMGk0Vw0x8YQYohH7L9mj"
+    },
+    {
+      "id": "ser_36",
+      "title": "بطل من هذا الزمان",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات بطل من هذا الزمان على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLySfS8phnJaZxo3afeM2ACGacl67dZITv"
+    },
+    {
+      "id": "ser_37",
+      "title": "أحلام أبو الهنا",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات أحلام أبو الهنا على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLnCGW8ADU1c-E9gS0d_eapwY7V-sArZnP"
+    },
+    {
+      "id": "ser_38",
+      "title": "ضبو الشناتي",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات ضبو الشناتي على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLOpvfjrLz9ud7FcTmcuragYpjXkvineu9"
+    },
+    {
+      "id": "ser_39",
+      "title": "زمن البرغوث",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات زمن البرغوث على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL6RIU7u9cvEfD4FGu_eF8R29MP4kaHweU"
+    },
+    {
+      "id": "ser_40",
+      "title": "كسر الخواطر",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات كسر الخواطر على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLYJT_L9iWZzzDaEWJmb8cv7JWFldGJiQx"
+    },
+    {
+      "id": "ser_41",
+      "title": "دنيا",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات دنيا على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL2rEHhx5mpCZulybaoEuHVRrT9KeVUv4L"
+    },
+    {
+      "id": "ser_42",
+      "title": "عصر الجنون",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات عصر الجنون على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLySfS8phnJaby6vNaXScHHqAGufAOV706"
+    },
+    {
+      "id": "ser_43",
+      "title": "أبناء القهر",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات أبناء القهر على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLrttnbwJGecokc7WEpsq8sTtPv6T0W2kb"
+    },
+    {
+      "id": "ser_44",
+      "title": "الزير سالم",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات الزير سالم على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://youtube.com/playlist?list=PLOpvfjrLz9uc5Vcdv4nhRf8usKCZSZJC4"
+    },
+    {
+      "id": "mov_live_1",
+      "title": "دبي ون للأفلام Dubai One HD",
+      "section": "movies",
+      "badge": "بث مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "مشاهدة دبي ون للأفلام Dubai One HD مباشرة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dmitnthvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8"
+    },
+    {
+      "id": "mov_live_2",
+      "title": "العربي 2 ترفيه ودراما HD",
+      "section": "movies",
+      "badge": "بث مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "مشاهدة العربي 2 ترفيه ودراما HD مباشرة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://alaraby2ta.cdn.octivid.com/alaraby2/smil:alaraby2.stream.smil/playlist.m3u8"
+    },
+    {
+      "id": "mov_yt_1",
+      "title": "أفلام دريد لحام الكاملة",
+      "section": "movies",
+      "badge": "أفلام سورية • 24/7",
+      "rating": "9.6 ★",
+      "year": "2026",
+      "description": "مجموعة كاملة من أشهر أفلام دريد لحام وغوار الطوشي.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL6cg2y2tTltaaRyC8lsY6pLV5JmbxsHqC"
+    },
+    {
+      "id": "mov_yt_2",
+      "title": "مسرحيات دريد لحام الكاملة",
+      "section": "movies",
+      "badge": "مسرحيات • 24/7",
+      "rating": "9.7 ★",
+      "year": "2026",
+      "description": "كاسك يا وطن، غربة، ضيعة تشرين، شقائق النعمان كاملة.",
+      "posterUrl": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL6cg2y2tTltbFWBIw-QD0oLLme9b-a4wm"
+    },
+    {
+      "id": "mov_yt_3",
+      "title": "أفلام سورية كاملة",
+      "section": "movies",
+      "badge": "سينما سورية • HD",
+      "rating": "9.4 ★",
+      "year": "2026",
+      "description": "تشكيلة مختارة من أجمل الأفلام السورية الكاملة.",
+      "posterUrl": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLxa8ehz2h0Me2hf53w7C8Pu8JmkkZiUb6"
+    },
+    {
+      "id": "mov_yt_4",
+      "title": "أفلام عربية كاملة",
+      "section": "movies",
+      "badge": "أفلام عربية • 24/7",
+      "rating": "9.3 ★",
+      "year": "2026",
+      "description": "باقة متنوعة من الأفلام العربية الكاملة بجودة عالية.",
+      "posterUrl": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLIl_wUEOfg4IZw9dxi2K5zt_HVRnRESH9"
+    },
+    {
+      "id": "mov_yt_5",
+      "title": "أفلام عربية كلاسيكية ألوان",
+      "section": "movies",
+      "badge": "كلاسيكيات • HD",
+      "rating": "9.2 ★",
+      "year": "2026",
+      "description": "روائع السينما العربية الكلاسيكية الملونة كاملة.",
+      "posterUrl": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLQn1xBJeGKuVxI7UqTspzS90UW8dXVloi"
+    },
+    {
+      "id": "mov_yt_6",
+      "title": "أفلام مصرية قديمة",
+      "section": "movies",
+      "badge": "سينما الزمن الجميل",
+      "rating": "9.4 ★",
+      "year": "2026",
+      "description": "أجمل الأفلام المصرية الكلاسيكية الكاملة.",
+      "posterUrl": "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLmS8npALWU16F-O9UO33DKS62IfbHo9kr"
+    },
+    {
+      "id": "mov_yt_7",
+      "title": "مسرحيات عربية كاملة",
+      "section": "movies",
+      "badge": "مسرح • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "أشهر المسرحيات العربية الكوميدية والاجتماعية كاملة.",
+      "posterUrl": "https://images.unsplash.com/photo-1503095396549-807759245b35?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLgrFwY_vuSFTWyoC87wwOoQ60nrGsLeED"
+    },
+    {
+      "id": "spt_1",
+      "title": "beIN SPORTS الإخبارية HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "البث الرياضي المباشر",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
+      "streamUrl": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+    },
+    {
+      "id": "spt_2",
+      "title": "الكأس الرياضية 1 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - الكأس 1",
+      "posterUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://livealkass.alkassdigital.net/alkass1-abr/playlist.m3u8"
+    },
+    {
+      "id": "spt_3",
+      "title": "الكأس الرياضية 2 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - الكأس 2",
+      "posterUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://livealkass.alkassdigital.net/alkass2-abr/playlist.m3u8"
+    },
+    {
+      "id": "spt_4",
+      "title": "الكأس الرياضية 4 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - الكأس 4",
+      "posterUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://livealkass.alkassdigital.net/alkass4-abr/playlist.m3u8"
+    },
+    {
+      "id": "spt_5",
+      "title": "أبوظبي الرياضية 1 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - أبوظبي الرياضية 1",
+      "posterUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn1.cdn.mangomolo.com/adsports1/smil:adsports1.stream.smil/playlist.m3u8"
+    },
+    {
+      "id": "spt_6",
+      "title": "أبوظبي الرياضية 2 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - أبوظبي الرياضية 2",
+      "posterUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn5.cdn.mangomolo.com/adsports2/smil:adsports2.stream.smil/playlist.m3u8"
+    },
+    {
+      "id": "spt_7",
+      "title": "دبي الرياضية 1 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - دبي الرياضية",
+      "posterUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://dmitnthvll.cdn.mangomolo.com/dubaisports/smil:dubaisports.smil/playlist.m3u8"
+    },
+    {
+      "id": "spt_8",
+      "title": "الشارقة الرياضية HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - الشارقة الرياضية",
+      "posterUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8"
+    },
+    {
+      "id": "spt_9",
+      "title": "الكويت الرياضية HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - الكويت الرياضية",
+      "posterUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://kwmedia.hibridcdn.net/kwmedia/kwtvsports/playlist.m3u8"
+    },
+    {
+      "id": "spt_10",
+      "title": "عمان الرياضية HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - عمان الرياضية",
+      "posterUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/playlist.m3u8"
+    },
+    {
+      "id": "spt_11",
+      "title": "البحرين الرياضية 1 HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - البحرين الرياضية",
+      "posterUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
+    },
+    {
+      "id": "spt_12",
+      "title": "الرياضية المغربية Arryadia HD",
+      "section": "sports",
+      "badge": "مباشر • FHD 1080p",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر - الرياضية المغربية",
+      "posterUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/arryadia/hls_snrt/index.m3u8"
+    },
+    {
+      "id": "kid_live_1",
+      "title": "قناة ماجد للأطفال Majid Kids HD",
+      "section": "kids",
+      "badge": "بث مباشر • عائلي",
+      "rating": "LIVE 🔴",
+      "year": "2026",
+      "description": "بث مباشر لبرامج وأفلام الأطفال على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://admdn1.cdn.mangomolo.com/majid/smil:majid.stream.smil/playlist.m3u8"
+    },
+    {
+      "id": "kid_yt_1",
+      "title": "عدنان ولينا - جميع الحلقات",
+      "section": "kids",
+      "badge": "كرتون كلاسيكي • 24/7",
+      "rating": "9.9 ★",
+      "year": "2026",
+      "description": "مغامرات عدنان ولينا كاملة مدبلجة للعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1560972550-aba3456b5564?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PL979EH97gJOCynY0j6nSf23MGQnRWKjf7"
+    },
+    {
+      "id": "kid_yt_2",
+      "title": "سالي - جميع الحلقات HD",
+      "section": "kids",
+      "badge": "كرتون 1080p • 24/7",
+      "rating": "9.8 ★",
+      "year": "2026",
+      "description": "مسلسل سالي كامل بجودة عالية مدبلج للعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLEj9Mxp49bKbZeQS4FLDw3QceUqae-YOb"
+    },
+    {
+      "id": "kid_yt_3",
+      "title": "كابتن ماجد - الجزء الأول",
+      "section": "kids",
+      "badge": "أنمي رياضي • 24/7",
+      "rating": "9.8 ★",
+      "year": "2026",
+      "description": "حلقات كابتن ماجد الجزء الأول كاملة بالعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLdPyM059QrASWj99VdPk8dJTw1PrUVlK6"
+    },
+    {
+      "id": "kid_yt_4",
+      "title": "كابتن ماجد - الجزء الثاني",
+      "section": "kids",
+      "badge": "أنمي رياضي • 24/7",
+      "rating": "9.7 ★",
+      "year": "2026",
+      "description": "حلقات كابتن ماجد الجزء الثاني كاملة بالعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLin1Jgg8wwSjjpYGgP64Ej9CWpo5uncEJ"
+    },
+    {
+      "id": "kid_yt_5",
+      "title": "توم وجيري كلاسيك",
+      "section": "kids",
+      "badge": "كوميديا أطفال • 24/7",
+      "rating": "9.9 ★",
+      "year": "2026",
+      "description": "أشهر حلقات توم وجيري الكلاسيكية الممتعة للعائلة.",
+      "posterUrl": "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLZs0gQed9tMQcnKBoXtgJW7mq_LNtfB9g"
+    },
+    {
+      "id": "kid_yt_6",
+      "title": "مغامرات توم وجيري",
+      "section": "kids",
+      "badge": "كرتون ممتع • 24/7",
+      "rating": "9.6 ★",
+      "year": "2026",
+      "description": "حلقات ومقالب توم وجيري المتواصلة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://www.youtube.com/playlist?list=PLHecIyG4v-vJnlR7m-MZgXaSOfTTQ74gB"
+    }
+  ]
+}

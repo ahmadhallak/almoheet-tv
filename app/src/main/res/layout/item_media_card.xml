@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mediaCardRoot"
+    style="@style/Widget.Almoheet.Card"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/media_card_height"
+    android:layout_margin="@dimen/media_card_margin"
+    android:orientation="vertical"
+    android:padding="@dimen/media_card_padding">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/media_card_poster_height">
+
+        <ImageView
+            android:id="@+id/ivMediaPoster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_poster_frame"
+            android:contentDescription="Poster"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_player_gradient_bottom" />
+
+        <ProgressBar
+            android:id="@+id/pbCardProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3.5dp"
+            android:layout_gravity="bottom"
+            android:max="1000"
+            android:progress="0"
+            android:progressBackgroundTint="#33FFFFFF"
+            android:progressTint="@color/accent_cyan"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvMediaBadge"
+            style="@style/Widget.Almoheet.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="@dimen/space_sm"
+            android:text="4K • FHD"
+            android:textColor="@color/accent_cyan" />
+
+        <TextView
+            android:id="@+id/tvMediaRating"
+            style="@style/Widget.Almoheet.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/space_sm"
+            android:text="9.4 ★"
+            android:textColor="@color/accent_gold" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvMediaTitle"
+        style="@style/TextAppearance.Almoheet.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="عنوان المحتوى" />
+
+    <TextView
+        android:id="@+id/tvMediaDesc"
+        style="@style/TextAppearance.Almoheet.CardCaption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:text="وصف مختصر للفيلم أو المسلسل" />
+
+</LinearLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="180"
+    android:viewportHeight="180">
+    <path android:fillColor="#33000000" android:pathData="M38,143 C62,136 119,136 143,143 C125,153 57,155 38,143 Z" />
+    <path android:fillColor="#062238" android:pathData="M28,111 L153,111 L133,140 C130,145 123,148 115,148 L65,148 C56,148 48,145 45,140 Z" />
+    <path android:fillColor="#F5FDFF" android:pathData="M31,109 L150,109 L130,137 C127,141 121,143 113,143 L67,143 C58,143 52,140 48,136 Z" />
+    <path android:fillColor="#F4C96A" android:pathData="M47,133 C73,138 111,138 134,132 L130,138 C106,145 73,145 51,138 Z" />
+    <path android:fillColor="#0D617D" android:pathData="M48,119 L142,119 L136,129 C109,133 74,133 53,128 Z" />
+    <path android:fillColor="#00000000" android:pathData="M90,25 L90,111 M90,96 L142,110" android:strokeColor="#D8F8F4" android:strokeLineCap="round" android:strokeWidth="3" />
+    <path android:fillColor="#00000000" android:pathData="M90,31 L49,110 M90,31 L142,110" android:strokeColor="#6BD7D4" android:strokeAlpha="0.65" android:strokeWidth="1.4" />
+    <path android:fillColor="#8CECF1" android:pathData="M94,33 C126,45 143,73 144,108 L94,108 Z" />
+    <path android:fillColor="#2FA6C1" android:pathData="M94,39 C118,50 133,73 137,103 L94,103 Z" />
+    <path android:fillColor="#F6D37B" android:pathData="M86,48 C65,59 51,82 49,108 L86,108 Z" />
+    <path android:fillColor="#E89D4B" android:pathData="M86,55 C70,65 60,84 57,104 L86,104 Z" />
+    <path android:fillColor="#F4C96A" android:pathData="M90,13 L94,22 L103,24 L96,30 L98,39 L90,34 L82,39 L84,30 L77,24 L86,22 Z" />
+    <path android:fillColor="#DFFFF9" android:pathData="M89,24 L91,28 L95,29 L92,32 L93,36 L89,34 L85,36 L86,32 L83,29 L87,28 Z" />
+    <path android:fillColor="#B8FFF1" android:pathData="M24,149 C34,142 46,146 54,151 C65,158 77,158 87,151 C97,144 109,145 119,151 C129,157 143,155 155,148 L158,154 C145,165 127,165 115,158 C105,152 97,153 88,160 C75,168 61,166 50,159 C41,153 34,153 24,158 Z" />
+</vector>

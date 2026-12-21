@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/livePlayerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:keepScreenOn="true">
+
+    <!-- 1. FULL SCREEN VIDEO PLAYER -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="false"
+        app:resize_mode="fit"
+        app:show_buffering="never"
+        app:surface_type="texture_view"
+        app:use_controller="false" />
+
+    <!-- 1B. FULL SCREEN YOUTUBE 24/7 WEB PLAYER FALLBACK -->
+    <WebView
+        android:id="@+id/youtubeWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:visibility="gone" />
+
+    <!-- Subtle loading / stream status indicator in center when buffering -->
+    <LinearLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_live_number_osd"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="26dp"
+        android:paddingVertical="14dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:indeterminateTint="@color/accent_live" />
+
+        <TextView
+            android:id="@+id/tvBufferingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/loading_text"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnRetryPlayback"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_live_btn_primary"
+            android:focusable="true"
+            android:text="إعادة المحاولة"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@null" />
+    </LinearLayout>
+
+    <!-- 2. CHANNEL NUMBER DIALING OSD (TOP RIGHT) - Works when overlay menus are closed -->
+    <LinearLayout
+        android:id="@+id/numberDialOsd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="32dp"
+        android:background="@drawable/bg_live_number_osd"
+        android:gravity="center_horizontal"
+        android:layoutDirection="rtl"
+        android:minWidth="140dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvDialedNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="101"
+            android:textColor="@color/accent_live"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDialedChannelPreview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="الجزيرة الإخبارية HD"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 3. BOTTOM CHANNEL INFO BANNER (Appears briefly on channel switch when menus are closed) -->
+    <LinearLayout
+        android:id="@+id/channelInfoBanner"
+        android:layout_width="540dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="28dp"
+        android:background="@drawable/bg_live_glass_panel"
+        android:gravity="center_vertical"
+        android:layoutDirection="rtl"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:visibility="visible">
+
+        <TextView
+            android:id="@+id/tvBannerChannelNumber"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/bg_live_btn_primary"
+            android:gravity="center"
+            android:text="101"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/ivBannerChannelLogo"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_live_badge"
+            android:contentDescription="Channel Logo"
+            android:padding="6dp"
+            android:scaleType="centerInside" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_live_red_pill"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:text="LIVE"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBannerChannelName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="الجزيرة الإخبارية HD"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBannerFavoriteStar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="★"
+                    android:textColor="@color/accent_live"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvLiveQualityBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_live_top_pill"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="2dp"
+                    android:text="FHD 1080p"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvBannerProgram"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="FHD 1080p"
+                    android:textColor="@color/accent_live"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvBannerClock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="10:45 م"
+                    android:textColor="@color/accent_live"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/vodProgressContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:id="@+id/pbVodProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="6dp"
+                    android:layout_weight="1"
+                    android:max="1000"
+                    android:progress="0"
+                    android:progressBackgroundTint="#33FFFFFF"
+                    android:progressTint="@color/accent_live" />
+
+                <TextView
+                    android:id="@+id/tvVodTimeInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="00:00 / 00:00"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 3B. REAL QUICK CHANNEL CAROUSEL STRIP OVERLAY (Shows at the bottom of the screen on D-pad navigation) -->
+    <LinearLayout
+        android:id="@+id/quickChannelStripOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="28dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_glass_panel"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:layoutDirection="rtl"
+        android:paddingHorizontal="12dp"
+        android:visibility="gone">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvQuickChannelStrip"
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:focusable="true"
+            android:orientation="horizontal" />
+    </LinearLayout>
+
+    <!-- 4. FLOATING DUAL LEFT PANELS OVERLAY (Full Height Vertically, Partial Width Horizontally on Left) -->
+    <LinearLayout
+        android:id="@+id/leftDualMenusContainer"
+        android:layout_width="530dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="left"
+        android:background="@drawable/bg_live_dual_overlay"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <!-- PANEL 1 (Far Left): CATEGORIES LIST (قائمة التصنيفات + المفضلة) -->
+        <LinearLayout
+            android:id="@+id/categoriesPanel"
+            android:layout_width="210dp"
+            android:layout_height="match_parent"
+            android:layoutDirection="rtl"
+            android:orientation="vertical"
+            android:paddingVertical="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Logo"
+                    android:src="@drawable/ic_logo_wave" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="التصنيفات"
+                    android:textColor="@color/accent_live"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#26FF3B5C" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCategories"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:padding="10dp" />
+
+        </LinearLayout>
+
+        <!-- Glowing Vertical Divider between Categories and Channels -->
+        <View
+            android:layout_width="1.5dp"
+            android:layout_height="match_parent"
+            android:background="#40FF3B5C" />
+
+        <!-- PANEL 2 (Adjacent Right of Categories): CHANNELS LIST -->
+        <LinearLayout
+            android:id="@+id/channelsPanel"
+            android:layout_width="318dp"
+            android:layout_height="match_parent"
+            android:layoutDirection="rtl"
+            android:orientation="vertical"
+            android:paddingVertical="18dp">
+
+            <TextView
+                android:id="@+id/tvActiveCategoryHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="12dp"
+                android:text="جميع القنوات"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#26FF3B5C" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvChannels"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:padding="10dp" />
+
+            <!-- Empty state when Favorites category has no channels yet -->
+            <TextView
+                android:id="@+id/tvEmptyChannelsHint"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="قائمة المفضلة فارغة"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 5. CINEMATIC VOD CONTROL HUD (Shown on OK in Series/Movies/Sports/Kids mode) -->
+    <LinearLayout
+        android:id="@+id/vodControlOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="36dp"
+        android:layout_marginBottom="26dp"
+        android:background="@drawable/bg_live_glass_panel"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layoutDirection="rtl"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvVodHudTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="عنوان العرض"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvVodHudBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_live_top_pill"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:text="عرض متواصل"
+                android:textColor="@color/accent_live"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Interactive SeekBar & Timestamps -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvVodHudCurrentTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="56dp"
+                android:text="00:00"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <SeekBar
+                android:id="@+id/sbVodHudSeekBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_weight="1"
+                android:focusable="true"
+                android:max="1000"
+                android:progressBackgroundTint="#40FFFFFF"
+                android:progressTint="@color/accent_live"
+                android:thumbTint="@color/accent_live" />
+
+            <TextView
+                android:id="@+id/tvVodHudTotalTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:minWidth="56dp"
+                android:text="00:00"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Action Buttons Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnVodPrevEp"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="⏮ السابقة"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodRewind"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="⏪ -10 ث"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodPlayPause"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/bg_live_btn_primary"
+                android:focusable="true"
+                android:paddingHorizontal="20dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="⏸ إيقاف"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodForward"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="⏩ +10 ث"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodNextEp"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="⏭ التالية"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodEpisodes"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="☰ الحلقات"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodQuality"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="الجودة"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_live"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodAspect"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="المقاس"
+                android:textAllCaps="false"
+                android:textColor="@color/accent_live"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodSleep"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="النوم"
+                android:textAllCaps="false"
+                android:textColor="@color/text_secondary"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnVodSpeed"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginHorizontal="5dp"
+                android:background="@drawable/bg_live_card_selector"
+                android:focusable="true"
+                android:paddingHorizontal="12dp"
+                android:stateListAnimator="@animator/tv_focus_scale"
+                android:text="1.0x"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@null" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 6. VISUAL HORIZONTAL EPISODE STRIP OVERLAY -->
+    <LinearLayout
+        android:id="@+id/episodeStripOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="28dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_live_glass_panel"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layoutDirection="rtl"
+        android:orientation="vertical"
+        android:padding="18dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvEpisodeStripTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="اختر الحلقة"
+            android:textColor="@color/white"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPlayerEpisodesStrip"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+    </LinearLayout>
+
+</FrameLayout>

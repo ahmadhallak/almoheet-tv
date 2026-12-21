@@ -1,0 +1,434 @@
+{
+  "developer": {
+    "name": "المهندس / فريق تطوير المحيط TV",
+    "phone": "+905373005009",
+    "whatsapp": "+905373005009",
+    "telegram": "@AlMoheetTV_Support",
+    "note": "لطلب رمز اشتراك جديد أو تجديد باقة VIP تواصل معنا عبر واتساب أو تيليجرام على مدار الساعة."
+  },
+  "subscriptions": [
+    {
+      "code": "MOHEET-2026",
+      "planName": "باقة المحيط الملكية VIP (سنة كاملة)",
+      "durationDays": 365,
+      "boundDeviceId": ""
+    },
+    {
+      "code": "VIP-999",
+      "planName": "باقة النخبة الذهبية (6 أشهر)",
+      "durationDays": 180,
+      "boundDeviceId": ""
+    },
+    {
+      "code": "TV-100",
+      "planName": "الباقة الشهرية الشاملة",
+      "durationDays": 30,
+      "boundDeviceId": ""
+    }
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "name": "جميع القنوات",
+      "icon": "🌐"
+    },
+    {
+      "id": "favorites",
+      "name": "المفضلة ★",
+      "icon": "⭐"
+    },
+    {
+      "id": "sports",
+      "name": "القنوات الرياضية",
+      "icon": "⚽"
+    },
+    {
+      "id": "news",
+      "name": "القنوات الإخبارية العربية",
+      "icon": "📰"
+    },
+    {
+      "id": "syria",
+      "name": "القنوات السورية والشامية",
+      "icon": "🇸🇾"
+    },
+    {
+      "id": "arabic_gulf",
+      "name": "القنوات العربية والخليجية",
+      "icon": "📡"
+    },
+    {
+      "id": "turkey",
+      "name": "القنوات التركية",
+      "icon": "🇹🇷"
+    },
+    {
+      "id": "international",
+      "name": "قنوات عالمية ودولية",
+      "icon": "🌎"
+    },
+    {
+      "id": "series_247",
+      "name": "مسلسلات 24/7",
+      "icon": "📺"
+    },
+    {
+      "id": "movies_247",
+      "name": "أفلام ومسرحيات 24/7",
+      "icon": "🎬"
+    },
+    {
+      "id": "doc",
+      "name": "الوثائقيات والعلوم",
+      "icon": "🌍"
+    },
+    {
+      "id": "islamic",
+      "name": "القنوات الإسلامية والقرآن",
+      "icon": "🕌"
+    },
+    {
+      "id": "culture",
+      "name": "الثقافة والمعرفة",
+      "icon": "📚"
+    },
+    {
+      "id": "kids",
+      "name": "قنوات وكرتون الأطفال",
+      "icon": "🧸"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch_101",
+      "number": 101,
+      "name": "beIN SPORTS الإخبارية HD",
+      "categoryId": "sports",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "البث الرياضي المباشر"
+    },
+    {
+      "id": "ch_102",
+      "number": 102,
+      "name": "الكأس الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكأس 1"
+    },
+    {
+      "id": "ch_103",
+      "number": 103,
+      "name": "الكأس الرياضية 2 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكأس 2"
+    },
+    {
+      "id": "ch_104",
+      "number": 104,
+      "name": "الكأس الرياضية 4 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/ekhbariya/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - الكأس 4"
+    },
+    {
+      "id": "ch_105",
+      "number": 105,
+      "name": "أبوظبي الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - أبوظبي الرياضية 1"
+    },
+    {
+      "id": "ch_106",
+      "number": 106,
+      "name": "أبوظبي الرياضية 2 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - أبوظبي الرياضية 2"
+    },
+    {
+      "id": "ch_107",
+      "number": 107,
+      "name": "دبي الرياضية 1 HD",
+      "categoryId": "sports",
+      "logoUrl": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/ekhbariya/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - دبي الرياضية"
+    },
+    {
+      "id": "ch_120",
+      "number": 120,
+      "name": "تلفزيون سوريا Syria TV HD",
+      "categoryId": "syria",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - تلفزيون سوريا"
+    },
+    {
+      "id": "ch_125",
+      "number": 125,
+      "name": "السعودية الأولى Al Saudiya HD",
+      "categoryId": "arabic_gulf",
+      "logoUrl": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/saudi/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر - القناة السعودية"
+    },
+    {
+      "id": "ch_130",
+      "number": 130,
+      "name": "الجزيرة الإخبارية HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/512px-Aljazeera_eng.svg.png",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "التغطية الإخبارية المباشرة"
+    },
+    {
+      "id": "ch_131",
+      "number": 131,
+      "name": "الجزيرة مباشر HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/512px-Aljazeera_eng.svg.png",
+      "streamUrl": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "تغطية حية للأحداث"
+    },
+    {
+      "id": "ch_134",
+      "number": 134,
+      "name": "سكاي نيوز عربية HD",
+      "categoryId": "news",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Sky_News_Arabia_Logo.svg/512px-Sky_News_Arabia_Logo.svg.png",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "غرفة الأخبار المباشرة"
+    },
+    {
+      "id": "ch_137",
+      "number": 137,
+      "name": "فرانس 24 عربي France 24 HD",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "نشرة أخبار فرانس 24"
+    },
+    {
+      "id": "ch_140",
+      "number": 140,
+      "name": "الإخبارية السعودية Al Ekhbariya",
+      "categoryId": "news",
+      "logoUrl": "https://images.unsplash.com/photo-1495020689067-958852a7765e?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/ekhbariya/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "نشرة الأخبار والتقارير"
+    },
+    {
+      "id": "ch_150",
+      "number": 150,
+      "name": "الجزيرة الوثائقية Al Jazeera Doc HD",
+      "categoryId": "doc",
+      "logoUrl": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "أفلام وثائقية متواصلة"
+    },
+    {
+      "id": "ch_160",
+      "number": 160,
+      "name": "القرآن الكريم - مكة المكرمة مباشر",
+      "categoryId": "islamic",
+      "logoUrl": "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/quran/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر من المسجد الحرام"
+    },
+    {
+      "id": "ch_161",
+      "number": 161,
+      "name": "السنة النبوية - المدينة المنورة مباشر",
+      "categoryId": "islamic",
+      "logoUrl": "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/sunnah/index.m3u8",
+      "quality": "FHD 1080p",
+      "currentProgram": "بث مباشر من المسجد النبوي الشريف"
+    },
+    {
+      "id": "ch_181",
+      "number": 181,
+      "name": "قناة المسلسلات العربية 1 HD",
+      "categoryId": "series_247",
+      "logoUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_201",
+      "number": 201,
+      "name": "الخربة",
+      "categoryId": "series_247",
+      "logoUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_202",
+      "number": 202,
+      "name": "ضيعة ضايعة",
+      "categoryId": "series_247",
+      "logoUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_203",
+      "number": 203,
+      "name": "مرايا 91",
+      "categoryId": "series_247",
+      "logoUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/ekhbariya/index.m3u8",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_251",
+      "number": 251,
+      "name": "أفلام دريد لحام 24/7",
+      "categoryId": "movies_247",
+      "logoUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    },
+    {
+      "id": "ch_252",
+      "number": 252,
+      "name": "مسرحيات سورية 24/7",
+      "categoryId": "movies_247",
+      "logoUrl": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=300&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+      "quality": "FHD • 24/7",
+      "currentProgram": "بث متواصل 24 ساعة"
+    }
+  ],
+  "mediaItems": [
+    {
+      "id": "ser_1",
+      "title": "الخربة",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات الخربة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
+    },
+    {
+      "id": "ser_2",
+      "title": "ضيعة ضايعة",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات ضيعة ضايعة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8"
+    },
+    {
+      "id": "ser_3",
+      "title": "مرايا 91 (شوفو الناس)",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 91 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/ekhbariya/index.m3u8"
+    },
+    {
+      "id": "ser_4",
+      "title": "مرايا 95",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات مرايا 95 على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
+    },
+    {
+      "id": "ser_5",
+      "title": "باب الحارة",
+      "section": "series",
+      "badge": "مسلسل • 24/7",
+      "rating": "9.5 ★",
+      "year": "2026",
+      "description": "مشاهدة حلقات باب الحارة على مدار الساعة.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8"
+    },
+    {
+      "id": "mov_yt_1",
+      "title": "أفلام سورية كاملة",
+      "section": "movies",
+      "badge": "أفلام • 24/7",
+      "rating": "9.6 ★",
+      "year": "2026",
+      "description": "مجموعة كاملة من أشهر الأفلام السورية والعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
+    },
+    {
+      "id": "mov_yt_2",
+      "title": "مسرحيات دريد لحام الكاملة",
+      "section": "movies",
+      "badge": "مسرحيات • 24/7",
+      "rating": "9.7 ★",
+      "year": "2026",
+      "description": "كاسك يا وطن، غربة، ضيعة تشرين كاملة.",
+      "posterUrl": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://hlslive.ksatv.sa/live/ekhbariya/index.m3u8"
+    },
+    {
+      "id": "kid_yt_1",
+      "title": "عدنان ولينا",
+      "section": "kids",
+      "badge": "كرتون كلاسيكي • 24/7",
+      "rating": "9.9 ★",
+      "year": "2026",
+      "description": "مغامرات عدنان ولينا كاملة مدبلجة للعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1560972550-aba3456b5564?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
+    },
+    {
+      "id": "kid_yt_2",
+      "title": "سالي",
+      "section": "kids",
+      "badge": "كرتون HD • 24/7",
+      "rating": "9.8 ★",
+      "year": "2026",
+      "description": "مسلسل سالي كامل مدبلج للعربية.",
+      "posterUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&auto=format&fit=crop&q=80",
+      "streamUrl": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
+    }
+  ]
+}

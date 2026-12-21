@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ocean_gradient"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layoutDirection="rtl"
+    android:paddingHorizontal="@dimen/screen_pad_h"
+    android:paddingVertical="@dimen/screen_pad_v">
+
+    <!-- Header -->
+    <LinearLayout
+        android:id="@+id/settingsHeader"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnBackFromSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_tv_card_selector"
+            android:focusable="true"
+            android:nextFocusDown="@id/btnResizeMode"
+            android:paddingHorizontal="18dp"
+            android:stateListAnimator="@animator/tv_focus_scale"
+            android:text="▶ رجوع"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:text="الإعدادات"
+            android:textColor="@color/white"
+            android:textSize="23sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSettingsChannelStats"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_tv_card_selector"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusDown="@id/btnTempUnit"
+            android:nextFocusRight="@id/btnBackFromSettings"
+            android:paddingHorizontal="18dp"
+            android:stateListAnimator="@animator/tv_focus_scale"
+            android:text="10 قنوات • 0 مفضلة ★"
+            android:textColor="@color/accent_cyan"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Two Column Content for User Settings -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsHeader">
+
+        <!-- Column 1 (Right in RTL): Player & Display Preferences -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_panel"
+            android:focusable="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="إعدادات المشغل والعرض"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!-- 1. Video Aspect Ratio / Resize Mode -->
+                <Button
+                    android:id="@+id/btnResizeMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnStreamQuality"
+                    android:nextFocusLeft="@id/btnTempUnit"
+                    android:nextFocusUp="@id/btnBackFromSettings"
+                    android:paddingHorizontal="16dp"
+                    android:stateListAnimator="@animator/tv_focus_scale"
+                    android:text="أبعاد شاشة الفيديو: أصلي متناسق (Fit)"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 2. Stream Quality -->
+                <Button
+                    android:id="@+id/btnStreamQuality"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnAutoPlayToggle"
+                    android:nextFocusLeft="@id/btnTimeFormat"
+                    android:nextFocusUp="@id/btnResizeMode"
+                    android:paddingHorizontal="16dp"
+                    android:stateListAnimator="@animator/tv_focus_scale"
+                    android:text="جودة البث المفضلة: تلقائي"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 3. Auto-play last channel on startup -->
+                <Button
+                    android:id="@+id/btnAutoPlayToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnBannerTimeout"
+                    android:nextFocusLeft="@id/btnParentalPin"
+                    android:nextFocusUp="@id/btnStreamQuality"
+                    android:paddingHorizontal="16dp"
+                    android:stateListAnimator="@animator/tv_focus_scale"
+                    android:text="التشغيل التلقائي لآخر قناة عند البدء: متوقف"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 4. Info Banner Timeout -->
+                <Button
+                    android:id="@+id/btnBannerTimeout"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnClearFavorites"
+                    android:nextFocusLeft="@id/btnParentalPin"
+                    android:nextFocusUp="@id/btnAutoPlayToggle"
+                    android:paddingHorizontal="16dp"
+                    android:stateListAnimator="@animator/tv_focus_scale"
+                    android:text="مدة ظهور شريط معلومات القناة: 4 ثوانٍ"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 5. Clear Favorites -->
+                <Button
+                    android:id="@+id/btnClearFavorites"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnClearWatchHistory"
+                    android:nextFocusLeft="@id/btnAppAbout"
+                    android:nextFocusUp="@id/btnBannerTimeout"
+                    android:paddingHorizontal="16dp"
+                    android:text="مسح قائمة القنوات المفضلة"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+                <!-- 6. Clear VOD Watch History -->
+                <Button
+                    android:id="@+id/btnClearWatchHistory"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnHardwareDecoding"
+                    android:nextFocusLeft="@id/cardSubscriptionDetails"
+                    android:nextFocusUp="@id/btnClearFavorites"
+                    android:paddingHorizontal="16dp"
+                    android:text="مسح سجل متابعة المسلسلات والأفلام"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+                <!-- 7. Hardware Decoding Toggle -->
+                <Button
+                    android:id="@+id/btnHardwareDecoding"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnBufferMode"
+                    android:nextFocusLeft="@id/btnChangeOrLogoutSub"
+                    android:nextFocusUp="@id/btnClearWatchHistory"
+                    android:paddingHorizontal="16dp"
+                    android:text="تسريع الأجهزة (Hardware Decoding): مفعل"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="13.5sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 8. Buffer Mode Toggle -->
+                <Button
+                    android:id="@+id/btnBufferMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusLeft="@id/btnChangeOrLogoutSub"
+                    android:nextFocusUp="@id/btnHardwareDecoding"
+                    android:paddingHorizontal="16dp"
+                    android:text="وضع التخزين المؤقت: سريع جداً (Fast)"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="13.5sp"
+                    app:backgroundTint="@null" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Column 2 (Left in RTL): Weather, Time & Subscription -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_panel"
+            android:focusable="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="الطقس والوقت والاشتراك"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!-- 1. Temperature Unit -->
+                <Button
+                    android:id="@+id/btnTempUnit"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnTimeFormat"
+                    android:nextFocusRight="@id/btnResizeMode"
+                    android:nextFocusUp="@id/btnBackFromSettings"
+                    android:paddingHorizontal="16dp"
+                    android:text="وحدة قياس الحرارة: مئوية (°C)"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 2. Clock Time Format (12h / 24h) -->
+                <Button
+                    android:id="@+id/btnTimeFormat"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnParentalPin"
+                    android:nextFocusRight="@id/btnStreamQuality"
+                    android:nextFocusUp="@id/btnTempUnit"
+                    android:paddingHorizontal="16dp"
+                    android:text="نظام عرض الوقت: 12 ساعة"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 3. Parental Control PIN -->
+                <Button
+                    android:id="@+id/btnParentalPin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnAppAbout"
+                    android:nextFocusRight="@id/btnAutoPlayToggle"
+                    android:nextFocusUp="@id/btnTimeFormat"
+                    android:paddingHorizontal="16dp"
+                    android:text="قفل الرقابة الأبوية (PIN): غير مفعل"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="13.5sp"
+                    app:backgroundTint="@null" />
+
+                <!-- 5. App About / Version Info -->
+                <Button
+                    android:id="@+id/btnCheckAppUpdate"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_btn_primary_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/btnAppAbout"
+                    android:nextFocusRight="@id/btnClearFavorites"
+                    android:nextFocusUp="@id/btnParentalPin"
+                    android:paddingHorizontal="16dp"
+                    android:text="🚀 التحديث إلى أحدث إصدار"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+                <Button
+                    android:id="@+id/btnAppAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:gravity="center_vertical|start"
+                    android:nextFocusDown="@id/cardSubscriptionDetails"
+                    android:nextFocusRight="@id/btnClearFavorites"
+                    android:nextFocusUp="@id/btnCheckAppUpdate"
+                    android:paddingHorizontal="16dp"
+                    android:text="حول التطبيق والإصدار (AL MOHEET TV v2.6)"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="13.5sp"
+                    app:backgroundTint="@null" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="10dp"
+                    android:background="#26FFFFFF" />
+
+                <!-- Interactive Subscription Card -->
+                <LinearLayout
+                    android:id="@+id/cardSubscriptionDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusDown="@id/btnChangeOrLogoutSub"
+                    android:nextFocusRight="@id/btnClearWatchHistory"
+                    android:nextFocusUp="@id/btnAppAbout"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:stateListAnimator="@animator/tv_focus_scale">
+
+                    <TextView
+                        android:id="@+id/tvSettingsSubPlan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="الباقة الحالية: --"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSettingsSubExpiry"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="تاريخ الانتهاء: --"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnChangeOrLogoutSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_tv_card_selector"
+                    android:focusable="true"
+                    android:nextFocusRight="@id/btnHardwareDecoding"
+                    android:nextFocusUp="@id/cardSubscriptionDetails"
+                    android:text="تغيير رمز الاشتراك"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_danger"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null" />
+
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

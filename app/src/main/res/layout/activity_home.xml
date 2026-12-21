@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ocean_gradient"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layoutDirection="rtl"
+    android:paddingHorizontal="@dimen/screen_pad_h"
+    android:paddingVertical="@dimen/screen_pad_v">
+
+    <!-- DYNAMIC AMBIENT GLOW OVERLAY (Shifts color smoothly per focused section) -->
+    <View
+        android:id="@+id/ambientGlowOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#00000000"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- CINEMATIC FLOATING TOP HEADER BAR (Unified Glass Bar) -->
+    <LinearLayout
+        android:id="@+id/topHeaderBar"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/home_header_height"
+        android:background="@drawable/bg_glass_panel"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="18dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Brand Identity (Start / Right in RTL) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/home_header_logo"
+                android:layout_height="@dimen/home_header_logo"
+                android:contentDescription="Logo"
+                android:src="@drawable/ic_logo_wave" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:letterSpacing="0.03"
+                android:text="المحيط TV"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_live_top_pill"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:text="4K UHD"
+                android:textColor="@color/accent_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Unified Status & Action Cluster -->
+        <!-- 1. Weather Pill -->
+        <LinearLayout
+            android:id="@+id/weatherPill"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginEnd="@dimen/home_pill_gap"
+            android:background="@drawable/bg_top_pill"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
+
+            <TextView
+                android:id="@+id/tvWeatherEmoji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="☀️"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvCityAndTemp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="المحيط • 28°C"
+                    android:textColor="@color/white"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvWeatherCondition"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="سماء صافية"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 2. Time & Date Pill -->
+        <LinearLayout
+            android:id="@+id/timeDatePill"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginEnd="@dimen/home_pill_gap"
+            android:background="@drawable/bg_top_pill"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="14dp">
+
+            <TextView
+                android:id="@+id/tvCurrentTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="09:45 م"
+                android:textColor="@color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvCurrentDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="الأحد، 8 نوفمبر"
+                android:textColor="@color/text_secondary"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- 3. VIP Status Pill -->
+        <LinearLayout
+            android:id="@+id/subscriptionPill"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginEnd="@dimen/home_pill_gap"
+            android:background="@drawable/bg_tv_card_selector"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@id/cardLiveTv"
+            android:nextFocusLeft="@id/btnOpenSearch"
+            android:nextFocusRight="@id/weatherPill"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:stateListAnimator="@animator/tv_focus_scale">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="VIP"
+                android:src="@drawable/ic_crown" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvSubStatusTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="مشترك VIP"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSubExpirySmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="365 يوم"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 4. Search Capsule Pill -->
+        <LinearLayout
+            android:id="@+id/btnOpenSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginEnd="@dimen/home_pill_gap"
+            android:background="@drawable/bg_tv_card_selector"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusDown="@id/cardLiveTv"
+            android:nextFocusLeft="@id/btnOpenSettings"
+            android:nextFocusRight="@id/subscriptionPill"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:stateListAnimator="@animator/tv_focus_scale">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="بحث"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 5. Settings Capsule Pill -->
+        <LinearLayout
+            android:id="@+id/btnOpenSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_tv_card_selector"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:nextFocusDown="@id/cardLiveTv"
+            android:nextFocusRight="@id/btnOpenSearch"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:stateListAnimator="@animator/tv_focus_scale">
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:contentDescription="Settings"
+                android:src="@drawable/ic_settings" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="الإعدادات"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- MAIN STAGE: CINEMATIC HERO + CATEGORY ROW -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sectionsContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/home_stage_gap"
+        android:layout_marginBottom="@dimen/home_card_gap"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@+id/bottomHintBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topHeaderBar">
+
+        <!-- HERO STAGE: LIVE TV (Full-width cinematic band) -->
+        <LinearLayout
+            android:id="@+id/cardLiveTv"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="145dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_hero_live"
+            android:clickable="true"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@id/cardSeries"
+            android:nextFocusLeft="@id/cardLiveTv"
+            android:nextFocusRight="@id/cardLiveTv"
+            android:nextFocusUp="@id/weatherPill"
+            android:orientation="horizontal"
+            android:padding="20dp"
+            android:stateListAnimator="@animator/tv_focus_scale"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Editorial text stack -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_live_red_pill"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="5dp"
+                        android:text="● LIVE"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/bg_tag_live"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:text="FHD • 4K"
+                        android:textColor="@color/accent_live"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="البث المباشر"
+                    android:textColor="@color/white"
+                     android:textSize="@dimen/home_hero_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="بث حيّ فائق الوضوح على مدار الساعة"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvLiveChannelCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_tag_live"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="5dp"
+                        android:text="84 قناة"
+                        android:textColor="@color/accent_live"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLastWatchedChannel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="▶ مشاهدة فورية"
+                        android:textColor="@color/accent_gold"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnResumeWatching"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_live_top_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="▶ متابعة المشاهدة"
+                        android:textColor="@color/accent_gold"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Glowing play emblem -->
+            <FrameLayout
+                android:layout_width="142dp"
+                android:layout_height="142dp"
+                android:layout_marginStart="28dp"
+                android:background="@drawable/bg_icon_circle_live">
+
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Live TV"
+                    android:src="@drawable/ic_live_tv" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- CATEGORY ROW: 4 EQUAL TILES -->
+        <LinearLayout
+            android:id="@+id/otherSectionsGrid"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardLiveTv"
+            app:layout_constraintVertical_weight="1.0">
+
+            <!-- SERIES -->
+            <LinearLayout
+                android:id="@+id/cardSeries"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/home_card_gap"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_series"
+                android:clickable="true"
+                android:focusable="true"
+                android:nextFocusDown="@id/cardSeries"
+                android:nextFocusLeft="@id/cardMovies"
+                android:nextFocusRight="@id/cardSeries"
+                android:nextFocusUp="@id/cardLiveTv"
+                android:orientation="vertical"
+                android:padding="@dimen/home_card_padding"
+                android:stateListAnimator="@animator/tv_focus_scale">
+
+                <FrameLayout
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:background="@drawable/bg_icon_circle_series">
+
+                    <ImageView
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Series"
+                        android:src="@drawable/ic_series" />
+                </FrameLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvSeriesCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_series"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="SERIES • FHD"
+                    android:textColor="@color/accent_series"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="المسلسلات"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/home_card_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="حلقات متواصلة 24/7"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- MOVIES -->
+            <LinearLayout
+                android:id="@+id/cardMovies"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/home_card_gap"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_movies"
+                android:clickable="true"
+                android:focusable="true"
+                android:nextFocusDown="@id/cardMovies"
+                android:nextFocusLeft="@id/cardSports"
+                android:nextFocusRight="@id/cardSeries"
+                android:nextFocusUp="@id/cardLiveTv"
+                android:orientation="vertical"
+                android:padding="@dimen/home_card_padding"
+                android:stateListAnimator="@animator/tv_focus_scale">
+
+                <FrameLayout
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:background="@drawable/bg_icon_circle_movies">
+
+                    <ImageView
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Movies"
+                        android:src="@drawable/ic_movies" />
+                </FrameLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvMoviesCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_movies"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="CINEMA 4K"
+                    android:textColor="@color/accent_movies"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="الأفلام"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/home_card_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="أحدث الإنتاجات"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- SPORTS -->
+            <LinearLayout
+                android:id="@+id/cardSports"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/home_card_gap"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_sports"
+                android:clickable="true"
+                android:focusable="true"
+                android:nextFocusDown="@id/cardSports"
+                android:nextFocusLeft="@id/cardKids"
+                android:nextFocusRight="@id/cardMovies"
+                android:nextFocusUp="@id/cardLiveTv"
+                android:orientation="vertical"
+                android:padding="@dimen/home_card_padding"
+                android:stateListAnimator="@animator/tv_focus_scale">
+
+                <FrameLayout
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:background="@drawable/bg_icon_circle_sports">
+
+                    <ImageView
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Sports"
+                        android:src="@drawable/ic_sports" />
+                </FrameLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvSportsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_sports"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="SPORTS HD"
+                    android:textColor="@color/accent_sports"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="الرياضة"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/home_card_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="مباريات وبث مباشر"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- KIDS -->
+            <LinearLayout
+                android:id="@+id/cardKids"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_kids"
+                android:clickable="true"
+                android:focusable="true"
+                android:nextFocusDown="@id/cardKids"
+                android:nextFocusLeft="@id/cardKids"
+                android:nextFocusRight="@id/cardSports"
+                android:nextFocusUp="@id/cardLiveTv"
+                android:orientation="vertical"
+                android:padding="@dimen/home_card_padding"
+                android:stateListAnimator="@animator/tv_focus_scale">
+
+                <FrameLayout
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:background="@drawable/bg_icon_circle_kids">
+
+                    <ImageView
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Kids"
+                        android:src="@drawable/ic_kids" />
+                </FrameLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvKidsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_kids"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="KIDS ZONE"
+                    android:textColor="@color/accent_kids"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="الأطفال"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/home_card_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="برامج وكرتون عائلي"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- BOTTOM REMOTE CONTROL HINT BAR -->
+    <LinearLayout
+        android:id="@+id/bottomHintBar"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_top_pill"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="◀ ▶ ▲ ▼ للتنقل   •   OK للدخول   •   MENU للقنوات داخل المشغّل"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

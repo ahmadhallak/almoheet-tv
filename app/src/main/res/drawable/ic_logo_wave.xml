@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Back sea wave -->
+    <path
+        android:fillColor="#0A5FA0"
+        android:pathData="M2,33.4 C8,29.8 14,36.8 20,33.4 C26,29.8 32,36.8 38,33.4 C42,31 45,31.8 46,32.4 L46,48 L2,48 Z" />
+
+    <!-- Hull -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M13.6,27.6 H34.4 L30.6,34.4 H17.4 Z" />
+
+    <!-- Mast -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,11 L24,27.6"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.6" />
+
+    <!-- Main sail -->
+    <path
+        android:fillColor="#8AF0FF"
+        android:pathData="M25.6,12.8 C30.6,16.8 31.6,22.4 29.6,27 L25.6,27 Z" />
+
+    <!-- Front sail -->
+    <path
+        android:fillColor="#4BF5C4"
+        android:pathData="M22.4,15.6 C18.4,18.8 17.4,23.6 18.9,27 L22.4,27 Z" />
+
+    <!-- Pennant -->
+    <path
+        android:fillColor="#4BF5C4"
+        android:pathData="M24,9.6 L27.6,11.1 L24,12.6 Z" />
+
+    <!-- Front sea wave -->
+    <path
+        android:fillColor="#19D6C0"
+        android:pathData="M2,38.4 C8,34.8 14,41.8 20,38.4 C26,34.8 32,41.8 38,38.4 C42,36 45,36.8 46,37.4 L46,48 L2,48 Z" />
+</vector>

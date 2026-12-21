@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===================== Typography ===================== -->
+    <style name="TextAppearance.Almoheet.CardTitle" parent="">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.012</item>
+    </style>
+
+    <style name="TextAppearance.Almoheet.EpisodeTitle" parent="">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/text_episode_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.012</item>
+    </style>
+
+    <style name="TextAppearance.Almoheet.CardCaption" parent="">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <!-- ===================== Widgets ===================== -->
+    <!-- Shared shell for every focusable content card in the app -->
+    <style name="Widget.Almoheet.Card" parent="">
+        <item name="android:background">@drawable/bg_tv_card_selector</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:stateListAnimator">@animator/tv_focus_scale</item>
+        <item name="android:layoutDirection">rtl</item>
+    </style>
+
+    <!-- Small pill used for badges / ratings / durations -->
+    <style name="Widget.Almoheet.Badge" parent="">
+        <item name="android:background">@drawable/bg_number_osd</item>
+        <item name="android:paddingHorizontal">9dp</item>
+        <item name="android:paddingVertical">3.5dp</item>
+        <item name="android:textSize">@dimen/text_badge</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.03</item>
+    </style>
+</resources>

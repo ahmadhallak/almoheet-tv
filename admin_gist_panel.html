@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم المطور - المحيط TV (GitHub Gist Manager)</title>
+    <style>
+        :root {
+            --bg-deep: #040814;
+            --bg-card: #0d162c;
+            --bg-input: #132040;
+            --accent-cyan: #00e5ff;
+            --accent-gold: #ffc107;
+            --accent-green: #00e676;
+            --accent-red: #ff5252;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(0, 229, 255, 0.22);
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            margin: 0;
+            padding: 24px;
+            background: radial-gradient(circle at top right, #0b2246, var(--bg-deep) 60%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+        .container { max-width: 1280px; margin: 0 auto; }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(13, 22, 44, 0.9);
+            border: 1px solid var(--border-color);
+            padding: 20px 28px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header h1 { margin: 0; font-size: 24px; color: var(--accent-cyan); }
+        .header p { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+        .card {
+            background: rgba(13, 22, 44, 0.88);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 19px;
+            color: var(--accent-gold);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+        }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent-cyan); }
+        .btn {
+            cursor: pointer;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-cyan { background: var(--accent-cyan); color: #000; }
+        .btn-gold { background: var(--accent-gold); color: #000; }
+        .btn-green { background: var(--accent-green); color: #000; }
+        .btn-red { background: rgba(255, 82, 82, 0.2); color: var(--accent-red); border: 1px solid var(--accent-red); padding: 6px 12px; font-size: 12px; }
+        .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .status-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            font-size: 14px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+        th, td {
+            padding: 11px 12px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 14px;
+        }
+        th { color: var(--accent-cyan); font-weight: bold; background: rgba(0,0,0,0.2); }
+        .logo-preview { width: 38px; height: 38px; object-fit: contain; background: #1e293b; border-radius: 8px; padding: 3px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 12px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .tab-btn.active {
+            background: var(--accent-cyan);
+            color: #000;
+            border-color: var(--accent-cyan);
+        }
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+        .badge {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--accent-cyan);
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>🛠️ لوحة تحكم المطور - المحيط TV (GitHub Gist Database)</h1>
+            <p>إدارة القنوات، التصنيفات، رموز الاشتراك، الأفلام والمسلسلات، ورفعها مباشرة إلى GitHub Gist بضغطة زر</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="uploadToGitHubGist()">⬆️ رفع وحفظ التعديلات على GitHub Gist</button>
+            <button class="btn btn-outline" onclick="downloadJsonFile()">💾 تحميل ملف JSON</button>
+        </div>
+    </div>
+
+    <!-- GitHub Gist Connection Card -->
+    <div class="card">
+        <h2>☁️ إعدادات الربط مع GitHub Gist</h2>
+        <div class="grid-2">
+            <div>
+                <label>رمز الوصول الشخصي GitHub Personal Access Token (بصلاحية gist):</label>
+                <div style="display:flex; gap:8px;">
+                    <input type="password" id="ghToken" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+                    <button type="button" class="btn btn-outline" style="padding:0 14px; white-space:nowrap;" onclick="toggleTokenVisibility()">👁️ إظهار</button>
+                    <button type="button" class="btn btn-outline" style="padding:0 14px; white-space:nowrap;" onclick="verifyGithubToken()">🔍 فحص</button>
+                </div>
+            </div>
+            <div>
+                <label>معرف الـ Gist (Gist ID) أو رابط Gist (مُثبّت تلقائياً على حساب ahmadhallak):</label>
+                <input type="text" id="gistIdInput" dir="ltr" value="df278bb4a4820f5542b77933a75b0888" placeholder="df278bb4a4820f5542b77933a75b0888" />
+            </div>
+        </div>
+        <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-cyan" onclick="pullFromGitHubGist()">🔄 سحب البيانات الحالية من GitHub Gist</button>
+            <button class="btn btn-gold" onclick="uploadToGitHubGist()">⬆️ رفع وتحديث البيانات على GitHub Gist</button>
+            <button class="btn btn-outline" onclick="copyJsonToClipboard()">📋 نسخ كود JSON للحافظة</button>
+            <a class="btn btn-outline" href="https://github.com/settings/tokens/new?description=AlMoheetTV_Gist_Manager&scopes=gist" target="_blank" rel="noopener" style="text-decoration:none;">🔑 توليد Token جديد (صلاحية gist جاهزة)</a>
+            <button class="btn btn-outline" onclick="copyAndOpenGistEditPage()">⚡ نسخ JSON وفتح تعديل Gist يدوياً</button>
+        </div>
+        <div id="statusBox" class="status-box">
+            الحالة: جاهز. يمكنك تعديل القنوات أو رموز الاشتراك بالأسفل ثم الضغط على «رفع وحفظ التعديلات على GitHub Gist».
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('channelsTab', this)">📡 القنوات المباشرة (<span id="countChannels">0</span>)</button>
+        <button class="tab-btn" onclick="switchTab('subsTab', this)">🔑 رموز الاشتراك (<span id="countSubs">0</span>)</button>
+        <button class="tab-btn" onclick="switchTab('categoriesTab', this)">📂 التصنيفات (<span id="countCats">0</span>)</button>
+        <button class="tab-btn" onclick="switchTab('mediaTab', this)">🎬 المسلسلات والأفلام والرياضة والأطفال (<span id="countMedia">0</span>)</button>
+        <button class="tab-btn" onclick="switchTab('updateTab', this)">🚀 تحديثات التطبيق (App Updates)</button>
+        <button class="tab-btn" onclick="switchTab('devTab', this)">👨‍💻 معلومات المطور</button>
+    </div>
+
+    <!-- TAB 1: CHANNELS -->
+    <div id="channelsTab" class="tab-section active card">
+        <h2>📡 إضافة أو تعديل قناة بث مباشر</h2>
+        <div class="grid-4">
+            <div>
+                <label>الرقم الفريد للقناة:</label>
+                <input type="number" id="chNumber" placeholder="111" />
+            </div>
+            <div>
+                <label>اسم القناة:</label>
+                <input type="text" id="chName" placeholder="مثال: المحيط الإخبارية HD" />
+            </div>
+            <div>
+                <label>التصنيف:</label>
+                <select id="chCategory"></select>
+            </div>
+            <div>
+                <label>الجودة:</label>
+                <input type="text" id="chQuality" value="FHD 1080p" />
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+            <div>
+                <label>رابط البث المباشر (HLS m3u8 / MP4 / أو رابط قائمة تشغيل يوتيوب لمسلسل 24/7):</label>
+                <input type="text" id="chStreamUrl" placeholder="https://example.com/live/index.m3u8 أو https://www.youtube.com/playlist?list=PL..." />
+            </div>
+            <div>
+                <label>رابط صورة شعار القناة (Logo URL):</label>
+                <input type="text" id="chLogoUrl" placeholder="https://example.com/logo.png" />
+            </div>
+        </div>
+        <div style="margin-top:14px;">
+            <button class="btn btn-green" onclick="saveChannel()">➕ حفظ / تحديث القناة في القائمة</button>
+        </div>
+
+        <!-- YOUTUBE 24/7 PLAYLIST SERIES CHANNEL QUICK ADDER -->
+        <div style="margin-top:20px; padding:18px; border-radius:14px; background:rgba(255, 82, 82, 0.08); border:1px solid rgba(255, 82, 82, 0.35);">
+            <h3 style="margin:0 0 10px 0; color:#ff6b6b; font-size:16px;">▶️ آلية إضافة قناة مسلسل 24 ساعة من قائمة تشغيل يوتيوب (YouTube 24/7 Series Channel)</h3>
+            <p style="margin:0 0 12px 0; color:var(--text-muted); font-size:13px;">
+                ضع رابط قائمة تشغيل يوتيوب للمسلسل (مثال: <code>https://www.youtube.com/playlist?list=PL...</code> أو رابط أي حلقة داخل القائمة)، وسيقوم تطبيق التلفاز تلقائياً بجلب جميع الحلقات وتشغيلها في بث متزامن ومستمر على مدار 24 ساعة دون توقف مع عرض رقم وعنوان الحلقة الحالية على شريط القناة!
+            </p>
+            <div class="grid-4">
+                <div>
+                    <label>رقم القناة:</label>
+                    <input type="number" id="ytChNumber" placeholder="190" />
+                </div>
+                <div>
+                    <label>اسم قناة المسلسل (24 ساعة):</label>
+                    <input type="text" id="ytChName" placeholder="مثال: قناة مسلسل مرايا 24/7" />
+                </div>
+                <div>
+                    <label>رابط قائمة تشغيل يوتيوب (Playlist URL أو ID):</label>
+                    <input type="text" id="ytPlaylistUrl" placeholder="https://www.youtube.com/playlist?list=PL..." />
+                </div>
+                <div>
+                    <label>التصنيف:</label>
+                    <select id="ytChCategory"></select>
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+                <div>
+                    <label>رابط شعار القناة (اختياري — يُسحب تلقائياً من يوتيوب إذا تُرك فارغاً):</label>
+                    <input type="text" id="ytChLogo" placeholder="اختياري: رابط صورة بوستر المسلسل" />
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                    <button class="btn btn-gold" style="width:100%;" onclick="saveYouTube24Channel()">▶️ إنشاء قناة المسلسل 24/7 وإضافتها للقنوات</button>
+                </div>
+            </div>
+        </div>
+
+        <table id="channelsTable">
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>الشعار</th>
+                    <th>اسم القناة</th>
+                    <th>التصنيف</th>
+                    <th>الجودة</th>
+                    <th>رابط البث</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- TAB 2: SUBSCRIPTION CODES -->
+    <div id="subsTab" class="tab-section card">
+        <h2>🔑 إدارة رموز الاشتراك، الباقات، وخصوصية المشتركين (جهاز واحد لكل رمز)</h2>
+        <div class="grid-4">
+            <div>
+                <label>الباقة (Tier):</label>
+                <select id="subTier" onchange="onTierChange()">
+                    <option value="BASIC">⭐ الباقة الأساسية (30 يوم • FHD)</option>
+                    <option value="GOLD">🏅 الباقة الذهبية (180 يوم • 4K + VOD)</option>
+                    <option value="ROYAL" selected>👑 الباقة الملكية VIP (365 يوم • 4K+ كامل)</option>
+                </select>
+            </div>
+            <div>
+                <label>اسم المشترك (خاص بالإدارة فقط):</label>
+                <input type="text" id="subSubscriberName" placeholder="اختياري: اسم المشترك للخصوصية" />
+            </div>
+            <div>
+                <label>المدة بالأيام:</label>
+                <input type="number" id="subDays" value="365" />
+            </div>
+            <div>
+                <label>🛡️ قفل على معرف جهاز التلفاز (جهاز واحد فقط):</label>
+                <input type="text" id="subDeviceId" placeholder="TV-8F4A-92C1 (أو فارغ للربط بأول جهاز)" />
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+            <div>
+                <label>رمز الاشتراك (فريد ولا يتكرر):</label>
+                <input type="text" id="subCode" placeholder="اضغط توليد تلقائي أو أدخل رمزاً فريداً" />
+            </div>
+            <div>
+                <label>اسم الباقة الظاهر للمشترك:</label>
+                <input type="text" id="subPlan" value="الباقة الملكية VIP (365 يوم)" />
+            </div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-green" onclick="saveSubscription()">➕ حفظ رمز الاشتراك (مع منع التكرار)</button>
+            <button class="btn btn-gold" onclick="generateUniqueCloudCode()">✨ توليد رمز سحابي فريد (يربط بأول جهاز)</button>
+            <button class="btn btn-cyan" onclick="generateSmartDeviceCode()">🎲 توليد كود ذكي مشفر للجهاز (MHT-v2)</button>
+        </div>
+        <table id="subsTable">
+            <thead>
+                <tr>
+                    <th>رمز الاشتراك</th>
+                    <th>الباقة</th>
+                    <th>المشترك (خاص)</th>
+                    <th>المدة</th>
+                    <th>🛡️ قفل الجهاز الواحد</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- TAB 3: CATEGORIES -->
+    <div id="categoriesTab" class="tab-section card">
+        <h2>📂 إدارة تصنيفات القنوات</h2>
+        <div class="grid-4">
+            <div>
+                <label>معرف التصنيف (ID بالإنجليزية):</label>
+                <input type="text" id="catId" placeholder="مثال: islamic" />
+            </div>
+            <div>
+                <label>اسم التصنيف:</label>
+                <input type="text" id="catName" placeholder="مثال: القنوات الإسلامية" />
+            </div>
+            <div>
+                <label>الأيقونة:</label>
+                <input type="text" id="catIcon" value="📺" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+                <button class="btn btn-green" style="width:100%;" onclick="saveCategory()">➕ إضافة / تحديث التصنيف</button>
+            </div>
+        </div>
+        <table id="catsTable">
+            <thead>
+                <tr>
+                    <th>المعرف (ID)</th>
+                    <th>الأيقونة</th>
+                    <th>اسم التصنيف</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- TAB 4: MEDIA ITEMS (SERIES, MOVIES, SPORTS, KIDS) -->
+    <div id="mediaTab" class="tab-section card">
+        <h2>🎬 إدارة المسلسلات والأفلام والرياضة والأطفال</h2>
+        <div class="grid-4">
+            <div>
+                <label>العنوان:</label>
+                <input type="text" id="medTitle" placeholder="اسم المسلسل أو الفيلم" />
+            </div>
+            <div>
+                <label>القسم الرئيسي:</label>
+                <select id="medSection">
+                    <option value="series">المسلسلات (series)</option>
+                    <option value="movies">الأفلام (movies)</option>
+                    <option value="sports">الرياضة (sports)</option>
+                    <option value="kids">الأطفال (kids)</option>
+                </select>
+            </div>
+            <div>
+                <label>الشارة (Badge):</label>
+                <input type="text" id="medBadge" value="FHD • 4K" />
+            </div>
+            <div>
+                <label>التقييم:</label>
+                <input type="text" id="medRating" value="9.3 ★" />
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+            <div>
+                <label>رابط الفيديو (Stream URL):</label>
+                <input type="text" id="medStream" placeholder="https://example.com/video.m3u8" />
+            </div>
+            <div>
+                <label>رابط صورة البوستر (Poster URL):</label>
+                <input type="text" id="medPoster" placeholder="https://example.com/poster.jpg" />
+            </div>
+        </div>
+        <div style="margin-top:14px;">
+            <button class="btn btn-green" onclick="saveMediaItem()">➕ إضافة المحتوى</button>
+        </div>
+        <table id="mediaTable">
+            <thead>
+                <tr>
+                    <th>القسم</th>
+                    <th>العنوان</th>
+                    <th>الشارة</th>
+                    <th>التقييم</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- TAB 5: APP UPDATE -->
+    <div id="updateTab" class="tab-section card">
+        <h2>🚀 إدارة تحديثات التطبيق التلقائية (In-App Auto Update)</h2>
+        <div class="grid-4">
+            <div>
+                <label>رقم التحديث (Version Code):</label>
+                <input type="number" id="updateVersionCode" value="207" />
+            </div>
+            <div>
+                <label>اسم الإصدار (Version Name):</label>
+                <input type="text" id="updateVersionName" value="2.7 Pro" />
+            </div>
+            <div style="grid-column: span 2;">
+                <label>رابط تحميل ملف APK التحديثي المباشر (Direct APK URL):</label>
+                <input type="text" id="updateApkUrl" placeholder="https://raw.githubusercontent.com/.../app-debug.apk" />
+            </div>
+        </div>
+        <div style="margin-top:12px;">
+            <label>مميزات وملاحظات الإصدار الجديد (Release Notes):</label>
+            <textarea id="updateReleaseNotes" rows="4" placeholder="• اكتب مميزات الإصدار الجديد هنا..."></textarea>
+        </div>
+        <div style="margin-top:14px;">
+            <button class="btn btn-green" onclick="saveAppUpdate()">💾 حفظ بيانات التحديث في JSON</button>
+        </div>
+    </div>
+
+    <!-- TAB 6: DEVELOPER INFO -->
+    <div id="devTab" class="tab-section card">
+        <h2>👨‍💻 تعديل معلومات المطور (تظهر في شاشة الترحيب)</h2>
+        <div class="grid-2">
+            <div>
+                <label>اسم المطور / الجهة:</label>
+                <input type="text" id="devName" />
+            </div>
+            <div>
+                <label>رقم الهاتف والواتساب:</label>
+                <input type="text" id="devPhone" />
+            </div>
+            <div>
+                <label>معرف تيليجرام:</label>
+                <input type="text" id="devTelegram" />
+            </div>
+            <div>
+                <label>ملاحظة إضافية:</label>
+                <input type="text" id="devNote" />
+            </div>
+        </div>
+        <div style="margin-top:14px;">
+            <button class="btn btn-green" onclick="saveDevInfo()">💾 حفظ بيانات المطور</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let db = {
+    developer: {
+        name: "المهندس / فريق تطوير المحيط TV",
+        phone: "+966 50 123 4567",
+        whatsapp: "https://wa.me/966501234567",
+        telegram: "@AlMoheetTV_Support",
+        note: "لطلب رمز اشتراك جديد أو تجديد باقة VIP تواصل معنا عبر واتساب أو تيليجرام على مدار الساعة."
+    },
+    subscriptions: [
+        { code: "MOHEET-2026", planName: "باقة المحيط الملكية VIP (سنة كاملة)", durationDays: 365 },
+        { code: "VIP-999", planName: "باقة النخبة الذهبية (6 أشهر)", durationDays: 180 },
+        { code: "TV-100", planName: "الباقة الشهرية الشاملة", durationDays: 30 }
+    ],
+    categories: [
+        { id: "all", name: "جميع القنوات", icon: "🌐" },
+        { id: "favorites", name: "المفضلة ★", icon: "⭐" },
+        { id: "news", name: "القنوات الإخبارية", icon: "📰" },
+        { id: "sports", name: "القنوات الرياضية", icon: "⚽" },
+        { id: "general", name: "القنوات العامة والترفيه", icon: "📡" },
+        { id: "movies", name: "قنوات الأفلام والمسلسلات", icon: "🎬" },
+        { id: "kids", name: "قنوات الأطفال", icon: "🧸" },
+        { id: "doc", name: "القنوات الوثائقية", icon: "🌍" }
+    ],
+    channels: [
+        {
+            id: "ch_101", number: 101, name: "الجزيرة الإخبارية HD", categoryId: "news",
+            logoUrl: "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/512px-Aljazeera_eng.svg.png",
+            streamUrl: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8", quality: "FHD 1080p", currentProgram: "بث مباشر"
+        },
+        {
+            id: "ch_102", number: 102, name: "العربية الإخبارية HD", categoryId: "news",
+            logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Al-Arabiya_new_logo.svg/512px-Al-Arabiya_new_logo.svg.png",
+            streamUrl: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8", quality: "FHD 1080p", currentProgram: "بث مباشر"
+        },
+        {
+            id: "ch_103", number: 103, name: "سكاي نيوز عربية HD", categoryId: "news",
+            logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Sky_News_Arabia_Logo.svg/512px-Sky_News_Arabia_Logo.svg.png",
+            streamUrl: "https://stream.skynewsarabia.com/hls/sna.m3u8", quality: "FHD 1080p", currentProgram: "بث مباشر"
+        },
+        {
+            id: "ch_104", number: 104, name: "المحيط الرياضية 1 HD", categoryId: "sports",
+            logoUrl: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=300&auto=format&fit=crop&q=80",
+            streamUrl: "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8", quality: "4K UHD", currentProgram: "بث مباشر"
+        }
+    ],
+    mediaItems: [
+        {
+            id: "ser_1", title: "ملحمة المحيط المفقود - الموسم 1", section: "series", badge: "12 حلقة • 4K",
+            rating: "9.4 ★", year: "2026", description: "رحلة استكشافية مشوقة في أعماق البحار.",
+            posterUrl: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500&auto=format&fit=crop&q=80",
+            streamUrl: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8"
+        }
+    ],
+    appUpdate: {
+        latestVersionCode: 207,
+        latestVersionName: "2.7 Pro",
+        apkUrl: "https://raw.githubusercontent.com/ahmadhallak/df278bb4a4820f5542b77933a75b0888/raw/app-debug.apk",
+        releaseNotes: "• تحسين سرعة المشغل واختصار وقت التجميع إلى 0.1 ثانية.\n• تصفية وحصر قنوات ومباريات قسم الرياضة بدقة 100%.\n• دعم التحديث المباشر للبرنامج من داخل التطبيق بنقرة واحدة."
+    }
+};
+
+function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+}
+
+function setStatus(msg, isError = false) {
+    const box = document.getElementById('statusBox');
+    box.style.borderColor = isError ? 'var(--accent-red)' : 'var(--accent-green)';
+    box.style.color = isError ? 'var(--accent-red)' : 'var(--accent-green)';
+    box.innerHTML = msg;
+}
+
+function renderAll() {
+    document.getElementById('countChannels').textContent = db.channels.length;
+    document.getElementById('countSubs').textContent = db.subscriptions.length;
+    document.getElementById('countCats').textContent = db.categories.length;
+    document.getElementById('countMedia').textContent = db.mediaItems.length;
+
+    // Populate Category Dropdowns
+    const catOptionsHtml = db.categories
+        .filter(c => c.id !== 'all' && c.id !== 'favorites')
+        .map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`)
+        .join('');
+    const catSelect = document.getElementById('chCategory');
+    catSelect.innerHTML = catOptionsHtml;
+    const ytCatSelect = document.getElementById('ytChCategory');
+    if (ytCatSelect) {
+        ytCatSelect.innerHTML = catOptionsHtml;
+        if ([...ytCatSelect.options].some(o => o.value === 'movies')) {
+            ytCatSelect.value = 'movies';
+        }
+    }
+
+    // Next channel number default
+    const maxNum = db.channels.reduce((m, c) => Math.max(m, c.number || 100), 100);
+    document.getElementById('chNumber').value = maxNum + 1;
+    const ytNumInput = document.getElementById('ytChNumber');
+    if (ytNumInput) ytNumInput.value = maxNum + 1;
+
+    // Channels Table
+    const chBody = document.querySelector('#channelsTable tbody');
+    db.channels.sort((a, b) => a.number - b.number);
+    chBody.innerHTML = db.channels.map((ch, idx) => {
+        const isYt = isYouTubePlaylistOrUrl(ch.streamUrl);
+        const typeBadge = isYt
+            ? `<span class="badge" style="background:rgba(255,82,82,0.2); color:#ff6b6b;">▶️ يوتيوب 24/7</span> `
+            : '';
+        return `
+        <tr>
+            <td><span class="badge">${ch.number}</span></td>
+            <td><img class="logo-preview" src="${ch.logoUrl || ''}" onerror="this.style.display='none'" /></td>
+            <td><strong>${ch.name}</strong></td>
+            <td>${ch.categoryId}</td>
+            <td>${typeBadge}${ch.quality || 'FHD'}</td>
+            <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ch.streamUrl}</td>
+            <td>
+                <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="editChannel(${idx})">تعديل</button>
+                <button class="btn btn-red" onclick="deleteChannel(${idx})">حذف</button>
+            </td>
+        </tr>
+        `;
+    }).join('');
+
+    // Subscriptions Table
+    const subBody = document.querySelector('#subsTable tbody');
+    subBody.innerHTML = db.subscriptions.map((s, idx) => {
+        const bound = (s.boundDeviceId || s.deviceId || '').trim();
+        const isActive = s.isActive !== false;
+        const tierMap = { BASIC: '⭐ أساسية', GOLD: '🏅 ذهبية', ROYAL: '👑 ملكية' };
+        const tierLabel = tierMap[(s.tier || '').toUpperCase()] || s.planName;
+        const lockBadge = bound
+            ? `<span class="badge" style="background:rgba(255,193,7,0.18); color:var(--accent-gold);">🔒 ${bound}</span>`
+            : `<span style="color:var(--accent-cyan); font-size:12px;">🔓 يُربط تلقائياً بأول جهاز</span>`;
+        const statusBadge = isActive
+            ? `<span class="badge" style="background:rgba(16,185,129,0.2); color:#34d399;">نشط ✅</span>`
+            : `<span class="badge" style="background:rgba(239,68,68,0.2); color:#f87171;">موقوف ⛔</span>`;
+        return `
+        <tr>
+            <td><span class="badge">${s.code}</span></td>
+            <td>${tierLabel}<br><small style="color:var(--text-muted)">${s.planName}</small></td>
+            <td>${s.subscriberName || '<span style="color:var(--text-muted)">-</span>'}</td>
+            <td>${s.durationDays} يوم</td>
+            <td>${lockBadge}</td>
+            <td>${statusBadge}</td>
+            <td>
+                <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="editSub(${idx})">تعديل</button>
+                <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="toggleSubActive(${idx})">${isActive ? 'إيقاف' : 'تفعيل'}</button>
+                <button class="btn btn-red" onclick="deleteSub(${idx})">حذف</button>
+            </td>
+        </tr>
+        `;
+    }).join('');
+
+    // Categories Table
+    const catBody = document.querySelector('#catsTable tbody');
+    catBody.innerHTML = db.categories.map((c, idx) => `
+        <tr>
+            <td><code>${c.id}</code></td>
+            <td>${c.icon}</td>
+            <td>${c.name}</td>
+            <td>${(c.id === 'all' || c.id === 'favorites') ? '-' : `<button class="btn btn-red" onclick="deleteCat(${idx})">حذف</button>`}</td>
+        </tr>
+    `).join('');
+
+    // Media Table
+    const medBody = document.querySelector('#mediaTable tbody');
+    medBody.innerHTML = db.mediaItems.map((m, idx) => `
+        <tr>
+            <td><span class="badge">${m.section}</span></td>
+            <td><strong>${m.title}</strong></td>
+            <td>${m.badge}</td>
+            <td>${m.rating}</td>
+            <td><button class="btn btn-red" onclick="deleteMedia(${idx})">حذف</button></td>
+        </tr>
+    `).join('');
+
+    // Developer Info
+    document.getElementById('devName').value = db.developer.name || '';
+    document.getElementById('devPhone').value = db.developer.phone || '';
+    document.getElementById('devTelegram').value = db.developer.telegram || '';
+    document.getElementById('devNote').value = db.developer.note || '';
+
+    // App Update Info
+    db.appUpdate = db.appUpdate || {};
+    const upCode = document.getElementById('updateVersionCode');
+    const upName = document.getElementById('updateVersionName');
+    const upUrl = document.getElementById('updateApkUrl');
+    const upNotes = document.getElementById('updateReleaseNotes');
+    if (upCode) upCode.value = db.appUpdate.latestVersionCode || 207;
+    if (upName) upName.value = db.appUpdate.latestVersionName || '2.7 Pro';
+    if (upUrl) upUrl.value = db.appUpdate.apkUrl || 'https://raw.githubusercontent.com/ahmadhallak/df278bb4a4820f5542b77933a75b0888/raw/app-debug.apk';
+    if (upNotes) upNotes.value = db.appUpdate.releaseNotes || '• تحسين سرعة المشغل وإضافة ميزة التحديث المباشر.';
+}
+
+function isYouTubePlaylistOrUrl(url) {
+    if (!url) return false;
+    const s = url.trim();
+    return s.includes('youtube.com/') || s.includes('youtu.be/') || s.startsWith('yt-playlist://') || /^PL[a-zA-Z0-9_-]{14,}$/.test(s);
+}
+
+function normalizeYouTubeUrl(raw) {
+    const s = (raw || '').trim();
+    if (/^PL[a-zA-Z0-9_-]{14,}$/.test(s)) {
+        return `https://www.youtube.com/playlist?list=${s}`;
+    }
+    const m = s.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+    if (m && m[1] && !s.includes('/playlist?')) {
+        return `https://www.youtube.com/playlist?list=${m[1]}`;
+    }
+    return s;
+}
+
+function saveChannel() {
+    const num = parseInt(document.getElementById('chNumber').value) || 101;
+    const name = document.getElementById('chName').value.trim();
+    const categoryId = document.getElementById('chCategory').value;
+    let quality = document.getElementById('chQuality').value.trim() || 'FHD 1080p';
+    const rawStreamUrl = document.getElementById('chStreamUrl').value.trim();
+    const logoUrl = document.getElementById('chLogoUrl').value.trim();
+
+    if (!name || !rawStreamUrl) {
+        setStatus('⚠️ يرجى إدخال اسم القناة ورابط البث المباشر.', true);
+        return;
+    }
+
+    const isYt = isYouTubePlaylistOrUrl(rawStreamUrl);
+    const streamUrl = isYt ? normalizeYouTubeUrl(rawStreamUrl) : rawStreamUrl;
+    if (isYt && quality === 'FHD 1080p') {
+        quality = 'FHD • 24/7';
+    }
+
+    db.channels = db.channels.filter(c => c.number !== num);
+    db.channels.push({
+        id: 'ch_' + num,
+        number: num,
+        name,
+        categoryId,
+        logoUrl,
+        streamUrl,
+        quality,
+        currentProgram: isYt ? 'بث متواصل 24 ساعة' : 'بث مباشر'
+    });
+    document.getElementById('chName').value = '';
+    document.getElementById('chStreamUrl').value = '';
+    document.getElementById('chLogoUrl').value = '';
+    saveLocalDraft();
+    renderAll();
+    setStatus(`✅ تم حفظ القناة (${num} - ${name}) محلياً. اضغط «رفع وحفظ التعديلات على GitHub Gist» لنشرها.`);
+}
+
+function saveYouTube24Channel() {
+    const num = parseInt(document.getElementById('ytChNumber').value) || 190;
+    const name = document.getElementById('ytChName').value.trim();
+    const rawPlaylistUrl = document.getElementById('ytPlaylistUrl').value.trim();
+    const categoryId = document.getElementById('ytChCategory').value || 'movies';
+    const logoUrl = document.getElementById('ytChLogo').value.trim();
+
+    if (!name || !rawPlaylistUrl) {
+        setStatus('⚠️ يرجى إدخال اسم قناة المسلسل ورابط قائمة تشغيل يوتيوب أولاً.', true);
+        return;
+    }
+
+    const streamUrl = normalizeYouTubeUrl(rawPlaylistUrl);
+    db.channels = db.channels.filter(c => c.number !== num);
+    db.channels.push({
+        id: 'ch_' + num,
+        number: num,
+        name,
+        categoryId,
+        logoUrl,
+        streamUrl,
+        quality: 'FHD • 24/7',
+        currentProgram: 'بث متواصل 24 ساعة'
+    });
+
+    document.getElementById('ytChName').value = '';
+    document.getElementById('ytPlaylistUrl').value = '';
+    document.getElementById('ytChLogo').value = '';
+    saveLocalDraft();
+    renderAll();
+    setStatus(`▶️ تم إنشاء قناة المسلسل 24 ساعة (${num} - ${name}) من قائمة يوتيوب وحفظها في المسودة! اضغط «رفع وحفظ التعديلات على GitHub Gist» لنشرها فوراً.`);
+}
+
+function editChannel(idx) {
+    const ch = db.channels[idx];
+    document.getElementById('chNumber').value = ch.number;
+    document.getElementById('chName').value = ch.name;
+    document.getElementById('chCategory').value = ch.categoryId;
+    document.getElementById('chQuality').value = ch.quality;
+    document.getElementById('chStreamUrl').value = ch.streamUrl;
+    document.getElementById('chLogoUrl').value = ch.logoUrl;
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+}
+
+function deleteChannel(idx) {
+    db.channels.splice(idx, 1);
+    saveLocalDraft();
+    renderAll();
+}
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let editingSubCode = null;
+
+function randomCodeSegment(len) {
+    const arr = new Uint32Array(len);
+    crypto.getRandomValues(arr);
+    let out = '';
+    for (let i = 0; i < len; i++) {
+        out += CODE_ALPHABET[arr[i] % CODE_ALPHABET.length];
+    }
+    return out;
+}
+
+function onTierChange() {
+    const tier = document.getElementById('subTier').value;
+    const defaults = {
+        BASIC: { days: 30, name: 'الباقة الأساسية (30 يوم)' },
+        GOLD: { days: 180, name: 'الباقة الذهبية (180 يوم)' },
+        ROYAL: { days: 365, name: 'الباقة الملكية VIP (365 يوم)' }
+    };
+    const d = defaults[tier] || defaults.ROYAL;
+    document.getElementById('subDays').value = d.days;
+    document.getElementById('subPlan').value = d.name;
+}
+
+function computeSmartSignature(deviceId, tierShortCode, durationDays, nonce) {
+    const normalizedId = (deviceId || '').trim().toUpperCase();
+    const payload = `ALMOHEET-2026|${normalizedId}|${tierShortCode}|${durationDays}|${nonce}`;
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < payload.length; i++) {
+        hash ^= payload.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    return (hash & 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
+}
+
+function generateUniqueCloudCode() {
+    const tier = document.getElementById('subTier').value;
+    const shortMap = { BASIC: 'B', GOLD: 'G', ROYAL: 'R' };
+    const existing = new Set(db.subscriptions.map(s => (s.code || '').trim().toUpperCase()));
+    let candidate = '';
+    for (let i = 0; i < 64; i++) {
+        candidate = `MHT${shortMap[tier] || 'R'}-${randomCodeSegment(4)}-${randomCodeSegment(4)}`;
+        if (!existing.has(candidate)) break;
+    }
+    document.getElementById('subCode').value = candidate;
+    editingSubCode = null;
+    setStatus(`✨ تم توليد رمز سحابي فريد غير مكرر <code>${candidate}</code>. اضغط «حفظ رمز الاشتراك» لإضافته.`);
+}
+
+function generateSmartDeviceCode() {
+    const deviceId = document.getElementById('subDeviceId').value.trim().toUpperCase();
+    const tier = document.getElementById('subTier').value;
+    const shortMap = { BASIC: 'B', GOLD: 'G', ROYAL: 'R' };
+    const shortCode = shortMap[tier] || 'R';
+    const days = parseInt(document.getElementById('subDays').value) || 365;
+    if (!deviceId) {
+        setStatus('⚠️ يرجى إدخال معرف جهاز التلفاز (مثال: TV-8F4A-92C1) في خانة «قفل على معرف جهاز التلفاز» لتوليد كود مشفر خاص به.', true);
+        document.getElementById('subDeviceId').focus();
+        return;
+    }
+    const existing = new Set(db.subscriptions.map(s => (s.code || '').trim().toUpperCase()));
+    let smartCode = '';
+    for (let i = 0; i < 32; i++) {
+        const nonce = randomCodeSegment(4);
+        const sig = computeSmartSignature(deviceId, shortCode, days, nonce);
+        smartCode = `MHT-${shortCode}-${days}-${nonce}-${sig}`;
+        if (!existing.has(smartCode)) break;
+    }
+    document.getElementById('subCode').value = smartCode;
+    editingSubCode = null;
+    saveSubscription();
+    setStatus(`🛡️ تم توليد وحفظ الكود الذكي الفريد <code>${smartCode}</code> المربوط حصرياً بالجهاز <code>${deviceId}</code>! اضغط «رفع وحفظ التعديلات على GitHub Gist» لنشره.`);
+}
+
+function saveSubscription() {
+    const code = document.getElementById('subCode').value.trim().toUpperCase();
+    const tier = document.getElementById('subTier').value;
+    const planName = document.getElementById('subPlan').value.trim() || 'الباقة الملكية VIP';
+    const durationDays = parseInt(document.getElementById('subDays').value) || 30;
+    const boundDeviceId = document.getElementById('subDeviceId').value.trim().toUpperCase();
+    const subscriberName = document.getElementById('subSubscriberName').value.trim();
+    if (!code) {
+        setStatus('⚠️ يرجى إدخال رمز الاشتراك أو الضغط على توليد رمز فريد أولاً.', true);
+        return;
+    }
+    const duplicateExists = db.subscriptions.some(s => s.code.toUpperCase() === code);
+    if (duplicateExists && editingSubCode !== code) {
+        setStatus(`⛔ الرمز (${code}) موجود مسبقاً! يُمنع تكرار الرموز، استخدم زر التوليد الفريد أو عدّل الرمز الموجود.`, true);
+        return;
+    }
+    const existingObj = db.subscriptions.find(s => s.code.toUpperCase() === code) || {};
+    db.subscriptions = db.subscriptions.filter(s => s.code.toUpperCase() !== code);
+    db.subscriptions.push({
+        ...existingObj,
+        code,
+        tier,
+        planName,
+        durationDays,
+        boundDeviceId,
+        subscriberName,
+        maxDevices: 1,
+        isActive: existingObj.isActive !== false
+    });
+    editingSubCode = null;
+    document.getElementById('subCode').value = '';
+    document.getElementById('subDeviceId').value = '';
+    document.getElementById('subSubscriberName').value = '';
+    saveLocalDraft();
+    renderAll();
+    const lockMsg = boundDeviceId ? `ومربوط حصرياً بالجهاز (${boundDeviceId})` : '(سيُربط تلقائياً بأول جهاز يسجل به)';
+    setStatus(`✅ تم حفظ رمز الاشتراك (${code}) ${lockMsg}. اضغط «رفع وحفظ التعديلات على GitHub Gist» لنشره.`);
+}
+
+function editSub(idx) {
+    const s = db.subscriptions[idx];
+    editingSubCode = s.code.toUpperCase();
+    document.getElementById('subCode').value = s.code;
+    document.getElementById('subTier').value = (s.tier || 'ROYAL').toUpperCase();
+    document.getElementById('subPlan').value = s.planName;
+    document.getElementById('subDays').value = s.durationDays;
+    document.getElementById('subDeviceId').value = s.boundDeviceId || s.deviceId || '';
+    document.getElementById('subSubscriberName').value = s.subscriberName || '';
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+}
+
+function toggleSubActive(idx) {
+    const s = db.subscriptions[idx];
+    s.isActive = s.isActive === false ? true : false;
+    saveLocalDraft();
+    renderAll();
+    setStatus(`✅ تم ${s.isActive ? 'تفعيل' : 'إيقاف'} الرمز (${s.code}). اضغط «رفع وحفظ التعديلات على GitHub Gist» لتطبيق التغيير.`);
+}
+
+function deleteSub(idx) {
+    db.subscriptions.splice(idx, 1);
+    saveLocalDraft();
+    renderAll();
+}
+
+function saveCategory() {
+    const id = document.getElementById('catId').value.trim();
+    const name = document.getElementById('catName').value.trim();
+    const icon = document.getElementById('catIcon').value.trim() || '📺';
+    if (!id || !name) return;
+    db.categories = db.categories.filter(c => c.id !== id);
+    db.categories.push({ id, name, icon });
+    saveLocalDraft();
+    renderAll();
+}
+
+function deleteCat(idx) {
+    db.categories.splice(idx, 1);
+    saveLocalDraft();
+    renderAll();
+}
+
+function saveMediaItem() {
+    const title = document.getElementById('medTitle').value.trim();
+    const section = document.getElementById('medSection').value;
+    const badge = document.getElementById('medBadge').value.trim();
+    const rating = document.getElementById('medRating').value.trim();
+    const streamUrl = document.getElementById('medStream').value.trim();
+    const posterUrl = document.getElementById('medPoster').value.trim();
+    if (!title || !streamUrl) return;
+    db.mediaItems.push({
+        id: section + '_' + Date.now(),
+        title, section, badge, rating, year: '2026',
+        description: title, posterUrl, streamUrl
+    });
+    document.getElementById('medTitle').value = '';
+    saveLocalDraft();
+    renderAll();
+}
+
+function deleteMedia(idx) {
+    db.mediaItems.splice(idx, 1);
+    saveLocalDraft();
+    renderAll();
+}
+
+function saveDevInfo() {
+    db.developer.name = document.getElementById('devName').value.trim();
+    db.developer.phone = document.getElementById('devPhone').value.trim();
+    db.developer.whatsapp = document.getElementById('devPhone').value.trim();
+    db.developer.telegram = document.getElementById('devTelegram').value.trim();
+    db.developer.note = document.getElementById('devNote').value.trim();
+    saveLocalDraft();
+    setStatus('✅ تم حفظ معلومات المطور.');
+}
+
+function saveAppUpdate() {
+    const upCode = document.getElementById('updateVersionCode');
+    const upName = document.getElementById('updateVersionName');
+    const upUrl = document.getElementById('updateApkUrl');
+    const upNotes = document.getElementById('updateReleaseNotes');
+    if (upCode && upName && upUrl && upNotes) {
+        db.appUpdate = {
+            latestVersionCode: parseInt(upCode.value) || 207,
+            latestVersionName: upName.value.trim() || '2.7 Pro',
+            apkUrl: upUrl.value.trim(),
+            releaseNotes: upNotes.value.trim()
+        };
+        saveLocalDraft();
+        setStatus('✅ تم حفظ بيانات التحديث محلياً. اضغط «رفع وحفظ التعديلات على GitHub Gist» لنشرها للمستخدمين.');
+    }
+}
+
+let currentGistFileName = null;
+let hasUnsavedLocalDraft = false;
+
+function sanitizeGithubToken(raw) {
+    if (!raw) return '';
+    return raw
+        .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
+        .replace(/^(Bearer|token)\s+/i, '')
+        .replace(/['"\s]+/g, '')
+        .trim();
+}
+
+function toggleTokenVisibility() {
+    const input = document.getElementById('ghToken');
+    input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function saveLocalDraft() {
+    hasUnsavedLocalDraft = true;
+    try {
+        localStorage.setItem('almoheet_db_draft', JSON.stringify(db));
+    } catch (_) {}
+}
+
+function clearLocalDraft() {
+    hasUnsavedLocalDraft = false;
+    try {
+        localStorage.removeItem('almoheet_db_draft');
+    } catch (_) {}
+}
+
+function mergeUnsavedDraftIntoDb(remoteDb) {
+    try {
+        const draftRaw = localStorage.getItem('almoheet_db_draft');
+        if (!draftRaw) return remoteDb;
+        const draft = JSON.parse(draftRaw);
+        if (draft && Array.isArray(draft.channels)) {
+            const byNum = new Map();
+            (remoteDb.channels || []).forEach(c => byNum.set(c.number, c));
+            draft.channels.forEach(c => byNum.set(c.number, c));
+            remoteDb.channels = Array.from(byNum.values()).sort((a, b) => a.number - b.number);
+        }
+        return remoteDb;
+    } catch (_) {
+        return remoteDb;
+    }
+}
+
+async function verifyGithubToken() {
+    const token = sanitizeGithubToken(document.getElementById('ghToken').value);
+    document.getElementById('ghToken').value = token;
+    if (!token) {
+        setStatus('⚠️ حقل الـ Token فارغ! يرجى لصق رمز GitHub Personal Access Token أولاً أو الضغط على زر «🔑 توليد Token جديد».', true);
+        return;
+    }
+    setStatus('⏳ جاري فحص صلاحية الـ Token مع GitHub...');
+    try {
+        let res = await fetch('https://api.github.com/user', {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github+json'
+            }
+        });
+        if (res.status === 401) {
+            res = await fetch('https://api.github.com/user', {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                }
+            });
+        }
+        if (res.ok) {
+            const user = await res.json();
+            const scopes = res.headers.get('x-oauth-scopes') || 'مفعل';
+            localStorage.setItem('almoheet_gh_token', token);
+            setStatus(`✅ الـ Token صالح ويعمل بنجاح! (الحساب: <code>@${user.login}</code> — الصلاحيات: <code>${scopes}</code>). يمكنك الآن الضغط على «⬆️ رفع وتحديث البيانات على GitHub Gist».`);
+        } else {
+            setStatus(
+                `❌ هذا الـ Token منتهي الصلاحية أو ملغى من GitHub (HTTP ${res.status} - Bad credentials).<br>` +
+                `💡 <strong>الحل السريع (في 5 ثوانٍ):</strong> اضغط على <a href="https://github.com/settings/tokens/new?description=AlMoheetTV_Gist_Manager&scopes=gist" target="_blank" style="color:var(--accent-gold); font-weight:bold;">🔑 توليد Token جديد من GitHub (صلاحية gist محددة جاهزة)</a> ثم الصق الرمز الجديد هنا واضغط رفع!`,
+                true
+            );
+        }
+    } catch (e) {
+        setStatus('❌ تعذر الاتصال بـ GitHub لفحص الرمز: ' + e.message, true);
+    }
+}
+
+function extractGistId(input) {
+    if (!input) return 'df278bb4a4820f5542b77933a75b0888';
+    const m = input.trim().match(/([a-fA-F0-9]{20,32})/);
+    return m ? m[1] : null;
+}
+
+function applyLoadedGistFiles(filesObj) {
+    const fileEntries = Object.entries(filesObj || {});
+    if (fileEntries.length === 0) return false;
+
+    // Find the file that contains valid JSON (regardless of its filename in Gist)
+    for (const [fileName, fileData] of fileEntries) {
+        if (!fileData || !fileData.content) continue;
+        try {
+            const cleaned = fileData.content.replace(/^\uFEFF/, '').replace(/,\s*([}\]])/g, '$1');
+            const parsed = JSON.parse(cleaned);
+            currentGistFileName = fileName;
+            let loadedDb = Array.isArray(parsed) ? { ...db, channels: parsed } : { ...db, ...parsed };
+            db = mergeUnsavedDraftIntoDb(loadedDb);
+            return true;
+        } catch (_) {}
+    }
+
+    // If none parsed as JSON yet, still record the existing filename so we overwrite it cleanly
+    currentGistFileName = fileEntries[0][0];
+    return false;
+}
+
+function fetchGistViaJsonp(gistId) {
+    return new Promise((resolve, reject) => {
+        const cbName = '__gistCallback_' + Date.now();
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+            cleanup();
+            reject(new Error('انتهت مهلة الاتصال بـ GitHub'));
+        }, 10000);
+
+        function cleanup() {
+            clearTimeout(timer);
+            delete window[cbName];
+            if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function(response) {
+            cleanup();
+            if (response && response.data && response.data.files) {
+                resolve(response.data);
+            } else {
+                reject(new Error('لم يتم العثور على ملفات داخل الـ Gist'));
+            }
+        };
+
+        script.onerror = function() {
+            cleanup();
+            reject(new Error('تعذر الاتصال بـ GitHub API'));
+        };
+
+        script.src = `https://api.github.com/gists/${gistId}?callback=${cbName}&t=${Date.now()}`;
+        document.body.appendChild(script);
+    });
+}
+
+async function pullFromGitHubGist() {
+    const rawInput = document.getElementById('gistIdInput').value.trim();
+    const token = sanitizeGithubToken(document.getElementById('ghToken').value);
+    document.getElementById('ghToken').value = token;
+    if (token) localStorage.setItem('almoheet_gh_token', token);
+    if (rawInput) localStorage.setItem('almoheet_gist_id', rawInput);
+
+    const gistId = extractGistId(rawInput);
+    if (!gistId && !rawInput.startsWith('http')) {
+        setStatus('⚠️ يرجى إدخال معرف Gist ID أو الرابط لسحب البيانات منه.', true);
+        return;
+    }
+    setStatus('⏳ جاري سحب البيانات من GitHub Gist...');
+
+    // 1. Try standard CORS-safe fetch (auto-retry without token if token is expired 401!)
+    try {
+        const url = gistId ? `https://api.github.com/gists/${gistId}?t=${Date.now()}` : rawInput;
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        let res = await fetch(url, { headers, cache: 'no-store' });
+        if (res.status === 401 && token) {
+            // Token in localStorage is expired/invalid; retry unauthenticated since Gist is public
+            res = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' });
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.files) {
+            applyLoadedGistFiles(data.files);
+        } else {
+            let loadedDb = Array.isArray(data) ? { ...db, channels: data } : { ...db, ...data };
+            db = mergeUnsavedDraftIntoDb(loadedDb);
+        }
+        renderAll();
+        setStatus(`✅ تم سحب وتحميل قاعدة البيانات من GitHub Gist بنجاح! (${db.channels.length} قناة — اسم الملف في Gist: <code>${currentGistFileName || 'تلقائي'}</code>)`);
+        return;
+    } catch (firstErr) {
+        // 2. Fallback to JSONP script loader (works 100% even from local file:// without CORS)
+        if (gistId) {
+            try {
+                const gistData = await fetchGistViaJsonp(gistId);
+                applyLoadedGistFiles(gistData.files);
+                renderAll();
+                setStatus(`✅ تم سحب وتحميل قاعدة البيانات من GitHub Gist بنجاح! (${db.channels.length} قناة — اسم الملف في Gist: <code>${currentGistFileName || 'تلقائي'}</code>)`);
+                return;
+            } catch (jsonpErr) {
+                setStatus('❌ تعذر السحب من Gist: ' + jsonpErr.message, true);
+                return;
+            }
+        }
+        setStatus('❌ تعذر السحب من Gist: ' + firstErr.message, true);
+    }
+}
+
+async function sendGistPatchOrPost(apiUrl, method, token, authPrefix, bodyStr) {
+    return fetch(apiUrl, {
+        method,
+        headers: {
+            'Authorization': `${authPrefix} ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+        },
+        body: bodyStr
+    });
+}
+
+async function uploadToGitHubGist() {
+    saveDevInfo();
+    saveAppUpdate();
+    const token = sanitizeGithubToken(document.getElementById('ghToken').value);
+    document.getElementById('ghToken').value = token;
+    const rawInput = document.getElementById('gistIdInput').value.trim();
+    if (!token) {
+        setStatus(
+            '⚠️ يرجى إدخال رمز GitHub Personal Access Token (الذي يبدأ بـ <code>ghp_</code>) في الحقل العلوي أولاً ليتم استخدامه في الرفع، أو اضغط على <a href="https://github.com/settings/tokens/new?description=AlMoheetTV_Gist_Manager&scopes=gist" target="_blank" style="color:var(--accent-gold); font-weight:bold;">🔑 توليد Token جديد</a>.',
+            true
+        );
+        return;
+    }
+    localStorage.setItem('almoheet_gh_token', token);
+    if (rawInput) localStorage.setItem('almoheet_gist_id', rawInput);
+
+    const gistId = extractGistId(rawInput);
+    const apiUrl = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+    const method = gistId ? 'PATCH' : 'POST';
+
+    setStatus('⏳ جاري رفع وحفظ قاعدة البيانات على GitHub Gist...');
+    try {
+        // Detect existing filename in Gist if not already known (works even without auth for public Gists!)
+        if (gistId && !currentGistFileName) {
+            try {
+                const checkRes = await fetch(`https://api.github.com/gists/${gistId}`, {
+                    headers: { 'Accept': 'application/vnd.github+json' }
+                });
+                if (checkRes.ok) {
+                    const checkData = await checkRes.json();
+                    const existingNames = Object.keys(checkData.files || {});
+                    if (existingNames.length > 0) {
+                        currentGistFileName = existingNames[0];
+                    }
+                }
+            } catch (_) {}
+        }
+
+        const targetFileName = currentGistFileName || 'almoheet_tv_db.json';
+        const filesPayload = {};
+        filesPayload[targetFileName] = {
+            content: JSON.stringify(db, null, 2)
+        };
+        const bodyStr = JSON.stringify({
+            description: 'AL MOHEET TV - Channels & Subscriptions Database',
+            public: true,
+            files: filesPayload
+        });
+
+        let res = await sendGistPatchOrPost(apiUrl, method, token, 'Bearer', bodyStr);
+        if (res.status === 401) {
+            res = await sendGistPatchOrPost(apiUrl, method, token, 'token', bodyStr);
+        }
+
+        if (res.status === 401) {
+            // Automatically copy JSON to clipboard so the developer doesn't lose a single second
+            try {
+                await navigator.clipboard.writeText(JSON.stringify(db, null, 2));
+            } catch (_) {}
+            setStatus(
+                `❌ <strong>رفض GitHub رمز الوصول الحالي (HTTP 401 - Bad credentials):</strong> هذا يعني أن الـ Token المحفوظ لديك <strong>انتهت صلاحيته أو تم إلغاؤه من GitHub</strong>.<br>` +
+                `✅ <strong>تم حفظ قنواتك الجديدة تلقائياً ونسخ كود JSON الكامل إلى الحافظة!</strong> لإتمام الرفع اختر أحد الحلين:<br>` +
+                `1️⃣ <a href="https://github.com/settings/tokens/new?description=AlMoheetTV_Gist_Manager&scopes=gist" target="_blank" style="color:var(--accent-gold); font-weight:bold;">🔑 اضغط هنا لتوليد Token جديد من GitHub في ثوانٍ (صلاحية gist جاهزة)</a> ثم الصقه بالأعلى واضغط رفع.<br>` +
+                `2️⃣ أو <a href="https://gist.github.com/ahmadhallak/${gistId || 'df278bb4a4820f5542b77933a75b0888'}/edit" target="_blank" style="color:var(--accent-cyan); font-weight:bold;">⚡ اضغط هنا لفتح صفحة تعديل الـ Gist مباشرة</a> والصق التعديلات (Ctrl+V) واضغط Update!`,
+                true
+            );
+            return;
+        }
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const result = await res.json();
+        clearLocalDraft();
+        document.getElementById('gistIdInput').value = result.id;
+        setStatus(`✅ تم الرفع والتحديث على GitHub Gist بنجاح! (تم تحديث الملف: <code>${targetFileName}</code> داخل Gist ID: <code>${result.id}</code>)`);
+    } catch (e) {
+        setStatus('❌ فشل الرفع إلى GitHub Gist: ' + e.message, true);
+    }
+}
+
+function copyAndOpenGistEditPage() {
+    saveDevInfo();
+    saveAppUpdate();
+    const rawInput = document.getElementById('gistIdInput').value.trim();
+    const gistId = extractGistId(rawInput) || 'df278bb4a4820f5542b77933a75b0888';
+    navigator.clipboard.writeText(JSON.stringify(db, null, 2));
+    setStatus('✅ تم نسخ كود JSON الكامل للحافظة! جاري فتح صفحة تعديل الـ Gist — فقط اضغط Ctrl+A ثم Ctrl+V ثم Update public gist.');
+    window.open(`https://gist.github.com/ahmadhallak/${gistId}/edit`, '_blank');
+}
+
+function copyJsonToClipboard() {
+    saveDevInfo();
+    saveAppUpdate();
+    navigator.clipboard.writeText(JSON.stringify(db, null, 2));
+    setStatus('✅ تم نسخ كود JSON الكامل إلى الحافظة!');
+}
+
+function downloadJsonFile() {
+    saveDevInfo();
+    saveAppUpdate();
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'almoheet_tv_db.json';
+    a.click();
+}
+
+// Initialize saved Token, Gist ID, and any unsaved draft before pulling from GitHub Gist
+(function initPanel() {
+    const savedToken = localStorage.getItem('almoheet_gh_token');
+    const savedGistId = localStorage.getItem('almoheet_gist_id');
+    if (savedToken) document.getElementById('ghToken').value = sanitizeGithubToken(savedToken);
+    if (savedGistId) document.getElementById('gistIdInput').value = savedGistId;
+    db = mergeUnsavedDraftIntoDb(db);
+    renderAll();
+    pullFromGitHubGist();
+})();
+</script>
+</body>
+</html>

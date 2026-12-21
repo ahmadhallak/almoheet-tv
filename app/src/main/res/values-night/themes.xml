@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base TV application theme -->
+    <style name="Theme.ALMOHEETTV" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/accent_cyan</item>
+        <item name="colorPrimaryVariant">@color/bg_deep</item>
+        <item name="colorOnPrimary">@color/bg_deep</item>
+        <item name="colorSecondary">@color/accent_gold</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSurface">@color/bg_surface</item>
+
+        <item name="android:windowBackground">@color/bg_deep</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowTranslucentStatus">true</item>
+
+        <item name="android:fontFamily">@font/cairo</item>
+        <item name="fontFamily">@font/cairo</item>
+        <item name="android:textColor">@color/text_primary</item>
+
+        <item name="android:selectableItemBackground">@drawable/selector_tv_card</item>
+    </style>
+
+    <style name="Theme.ALMOHEETTV.Splash" parent="Theme.ALMOHEETTV">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+
+    <style name="Theme.ALMOHEETTV.SplashScreen" parent="Theme.ALMOHEETTV">
+        <item name="android:windowBackground">@drawable/bg_ocean_gradient</item>
+    </style>
+</resources>

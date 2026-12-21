@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "403420888048",
+    "project_id": "almoheet-tv-23d0b",
+    "storage_bucket": "almoheet-tv-23d0b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:403420888048:android:6d0219ba6ba1f1bbf93b35",
+        "android_client_info": {
+          "package_name": "com.almoheet.tv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCS_iYczCe3MqkocV5HzLoRbUANcfNmqPk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

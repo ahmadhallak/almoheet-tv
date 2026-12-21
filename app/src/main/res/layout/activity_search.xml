@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ocean_gradient"
+    android:layoutDirection="rtl"
+    android:paddingHorizontal="@dimen/screen_pad_h"
+    android:paddingVertical="@dimen/screen_pad_v">
+
+    <!-- Header Bar -->
+    <LinearLayout
+        android:id="@+id/searchHeader"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnBackFromSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_tv_card_selector"
+            android:focusable="true"
+            android:nextFocusDown="@id/etSearchQuery"
+            android:paddingHorizontal="18dp"
+            android:stateListAnimator="@animator/tv_focus_scale"
+            android:text="▶ رجوع"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="البحث الذكي في المحتوى"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Search Input Bar -->
+    <EditText
+        android:id="@+id/etSearchQuery"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_input_selector"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:hint="🔍 ابحث عن اسم قناة، مسلسل، أو فيلم..."
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:nextFocusDown="@id/rvSearchResults"
+        android:nextFocusUp="@id/btnBackFromSearch"
+        android:paddingHorizontal="18dp"
+        android:singleLine="true"
+        android:textColor="@color/white"
+        android:textColorHint="@color/text_muted"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchHeader" />
+
+    <!-- Search Results Grid / List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSearchResults"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:focusable="true"
+        android:nextFocusUp="@id/etSearchQuery"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etSearchQuery" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
